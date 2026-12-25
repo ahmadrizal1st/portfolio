@@ -7,8 +7,12 @@ const skillGroups = [
   { title: "Languages", titleId: "Bahasa", items: "PHP, TypeScript, JavaScript, Python, Go, Kotlin" },
   { title: "Backend", items: "Laravel, Filament, FastAPI, Node.js, REST API" },
   { title: "Frontend", items: "React, Next.js, TypeScript, Tailwind CSS" },
-  { title: "Data", items: "PostgreSQL, MySQL, MongoDB, Redis, pgvector, Prisma, Eloquent" },
-  { title: "AI", items: "Gemini, Groq, OCR, Whisper" },
+  { title: "Data", items: "PostgreSQL, MySQL, MongoDB, Redis, Prisma, Eloquent" },
+  {
+    title: "AI",
+    items:
+      "Prompt Engineering, RAG, pgvector, ChromaDB, Agent Memory, MCP, Agent Skills, Agent Harness, Gemini, Groq, OCR, Whisper",
+  },
   { title: "Mobile", items: "Kotlin, Jetpack Compose, Firebase, Room Database" },
   { title: "Tools", titleId: "Alat", items: "Git, Docker, Linux, Figma, Canva, CapCut" },
 ];

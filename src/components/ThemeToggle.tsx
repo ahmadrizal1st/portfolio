@@ -18,7 +18,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded-md hover:bg-accent transition-colors"
+      className="grid size-8 place-items-center rounded-full hover:bg-accent transition-colors"
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (

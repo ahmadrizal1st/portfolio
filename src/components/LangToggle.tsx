@@ -6,7 +6,7 @@ export function LangToggle() {
   return (
     <button
       onClick={toggle}
-      className="size-9 rounded-md font-mono text-xs hover:bg-accent transition-colors"
+      className="size-8 rounded-full font-mono text-xs hover:bg-accent transition-colors"
       aria-label={t("Ganti ke Bahasa Indonesia", "Switch to English")}
       lang={lang === "en" ? "id" : "en"}
     >

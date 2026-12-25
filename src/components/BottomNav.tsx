@@ -49,20 +49,52 @@ function useActiveSection() {
   return pathname === "/" ? visible : pathname.split("/")[1];
 }
 
+/** Metaball filter: nearby shapes stick to each other, then get one shared outline. */
+function Goo() {
+  return (
+    <svg aria-hidden width="0" height="0" className="absolute">
+      <filter id="nav-goo" x="-20%" y="-50%" width="140%" height="200%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+        <feMorphology in="goo" operator="dilate" radius="1" result="grown" />
+        <feFlood style={{ floodColor: "var(--border)" }} />
+        <feComposite in2="grown" operator="in" />
+        <feComposite in="goo" operator="over" />
+      </filter>
+    </svg>
+  );
+}
+
 export function BottomNav() {
   const { t } = useLang();
   const activeSection = useActiveSection();
+  const [pulled, setPulled] = useState(false);
+  const spring =
+    "transition-transform duration-500 ease-[cubic-bezier(0.34,1.8,0.64,1)] motion-reduce:transition-none";
+  const drift = pulled ? "translate-x-2" : "";
 
   return (
-    <nav
-      aria-label="Main"
-      className="intro-rise fixed left-1/2 z-[101] flex -translate-x-1/2 items-center rounded-2xl border border-border bg-popover/85 p-1.5 shadow-2xl backdrop-blur-md"
+    <div
+      className="intro-rise fixed left-1/2 z-[101] flex -translate-x-1/2 items-center gap-2.5 drop-shadow-2xl sm:gap-3.5"
       style={{
         bottom: "max(1rem, env(safe-area-inset-bottom))",
         // keeps the nav above images that fly between pages
         viewTransitionName: "bottom-nav",
       }}
     >
+      <Goo />
+      {/* backgrounds only, so the filter melts them together without blurring the icons */}
+      <div aria-hidden className="absolute inset-0" style={{ filter: "url(#nav-goo)" }}>
+        <div className="absolute inset-y-0 left-0 right-[5.125rem] rounded-2xl bg-popover sm:right-[5.875rem]" />
+        <div
+          className={`absolute top-1/2 right-[3.75rem] h-5 w-9 -translate-y-1/2 rounded-full bg-popover sm:right-[4.25rem] sm:w-10 ${spring} ${
+            pulled ? "translate-x-1 scale-y-50" : ""
+          }`}
+        />
+        <div className={`absolute top-1/2 right-0 h-12 w-[4.5rem] -translate-y-1/2 rounded-full bg-popover sm:h-13 sm:w-20 ${spring} ${drift}`} />
+      </div>
+
+      <nav aria-label="Main" className="relative z-10 flex items-center p-1.5">
       {navItems.map(({ id, label: en, labelId, path, Icon }) => {
         const label = t(en, labelId);
         const active = activeSection === id;
@@ -89,8 +121,20 @@ export function BottomNav() {
           </Link>
         );
       })}
-      <ThemeToggle />
-      <LangToggle />
-    </nav>
+      </nav>
+      <div
+        className="relative z-10 w-[4.5rem] sm:w-20"
+        onPointerEnter={() => setPulled(true)}
+        onPointerLeave={() => setPulled(false)}
+        onFocus={() => setPulled(true)}
+        onBlur={() => setPulled(false)}
+      >
+        {/* drifts inside a still hover area, so the edge can't flicker */}
+        <div className={`flex justify-center gap-1 py-2 ${spring} ${drift}`}>
+          <ThemeToggle />
+          <LangToggle />
+        </div>
+      </div>
+    </div>
   );
 }
