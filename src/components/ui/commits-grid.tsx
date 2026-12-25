@@ -56,7 +56,7 @@ export const CommitsGrid = ({ text }: { text: string }) => {
   } = generateHighlightedCells(text);
 
   const getRandomColor = () => {
-    const commitColors = ["#48d55d", "#016d32", "#0d4429"];
+    const commitColors = ["#7300ff", "#eba8ff", "#00bfff"];
     const randomIndex = Math.floor(Math.random() * commitColors.length);
     return commitColors[randomIndex];
   };

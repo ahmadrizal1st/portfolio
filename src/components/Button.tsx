@@ -19,15 +19,15 @@ export function Button({
         "inline-flex items-center justify-center rounded-md transition-all duration-200 hover:scale-105",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         {
-          "bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-200":
+          "bg-primary text-primary-foreground hover:opacity-90":
             variant === "primary",
-          "bg-white dark:bg-black text-black dark:text-white border-2 border-black dark:border-white hover:bg-gray-100 dark:hover:bg-gray-800":
+          "bg-card text-foreground border border-border hover:bg-accent rounded-md":
             variant === "secondary",
-          "bg-transparent text-black dark:text-white border-2 border-black dark:border-white hover:bg-black dark:hover:bg-white hover:text-white dark:hover:text-black":
+          "bg-transparent text-foreground border border-border hover:bg-accent hover:text-accent-foreground rounded-md":
             variant === "outline",
           "px-3 py-1.5 text-sm": size === "sm",
           "px-6 py-3": size === "md",
-          "px-8 py-4 text-lg": size === "lg",
+          "px-8 py-4 text-sm": size === "lg",
         },
         className
       )}

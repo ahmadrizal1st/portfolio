@@ -1,13 +1,23 @@
 import { SitemapStream, streamToPromise } from "sitemap";
 import fs from "fs";
 
+const detailPages = (route, dataFile) =>
+  [
+    ...fs
+      .readFileSync(`./src/lib/data/${dataFile}.ts`, "utf8")
+      .matchAll(/^ {4}id: "(.+)"/gm),
+  ].map(([, id]) => ({
+    url: `/${route}/${id}`,
+    changefreq: "monthly",
+    priority: 0.8,
+  }));
+
 const links = [
   { url: "/", changefreq: "daily", priority: 1.0 },
-  { url: "/about", changefreq: "monthly", priority: 0.8 },
-  { url: "/experience", changefreq: "monthly", priority: 0.8 },
-  { url: "/certification", changefreq: "monthly", priority: 0.8 },
-  { url: "/project", changefreq: "monthly", priority: 0.8 },
-  { url: "/contact", changefreq: "monthly", priority: 0.8 },
+  { url: "/resume", changefreq: "monthly", priority: 0.8 },
+  ...detailPages("experience", "experiences"),
+  ...detailPages("project", "projects"),
+  ...detailPages("paper", "papers"),
 ];
 
 (async () => {

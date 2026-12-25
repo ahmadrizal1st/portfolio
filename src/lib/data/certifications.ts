@@ -2,16 +2,27 @@ import { Certification } from "../types";
 
 export const certifications: Certification[] = [
   {
-    id: "f05bc162-6532-488e-978f-0f73f5c7b128",
-    name: "Belajar Dasar AI",
-    issuer: "Dicoding Indonesia",
-    date: "2025",
-    imageUrl: "/images/certifications/dicoding_logo.jpeg",
-    credentialUrl: "https://www.dicoding.com/certificates/RVZKGMJ7QXD5",
+    id: "fb79bf8a-0484-4668-a603-462483b72761",
+    name: "Finalist – UX Design Competition, ITCC 2026",
+    issuer: "Universitas Udayana",
+    date: "2026",
+    credentialId: "B/508/UN14.2.5/KM.04.02/2026",
+    imageUrl: "/images/certifications/itcc-2026-finalist.jpeg",
     description:
-      "Completed a foundational course in Artificial Intelligence, covering basic concepts, algorithms, and applications of AI technology.",
-    skills: ["Artificial Intelligence", "Machine Learning", "Python"],
+      "Finalist in the university-level UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held on November 6–7, 2026.",
+    skills: ["UX Design", "Figma"],
     order: 1,
+  },
+  {
+    id: "94f82caa-29ce-4051-945e-01bb85521f93",
+    name: "Author – ICERA 2026",
+    issuer: "International Conference on Electronics Representation and Algorithm",
+    date: "2026",
+    imageUrl: "/images/certifications/icera-2026.jpeg",
+    description:
+      "Participated as an author at the 5th ICERA on July 25, 2026 with the paper \"Performance and Accuracy Evaluation of PostgreSQL-Pgvector and ChromaDB in Docker Containers\".",
+    skills: ["Research", "PostgreSQL", "pgvector", "ChromaDB", "Docker"],
+    order: 2,
   },
   {
     id: "d467c5e2-b86e-4f29-ae92-442d3d375980",
@@ -26,9 +37,9 @@ export const certifications: Certification[] = [
     skills: [
       "Project Management",
       "Community Engagement",
-      "Contect Management",
+      "Content Management",
     ],
-    order: 2,
+    order: 3,
   },
   {
     id: "da0c0fe1-b27b-4111-ac3e-b0c8128a7240",
@@ -41,19 +52,6 @@ export const certifications: Certification[] = [
     description:
       "Awarded for obtaining grant funding for PPK ORMAWA 2024. Acknowledges contributions to innovative project proposals for community empowerment and organizational development.",
     skills: ["Project Proposal", "Organizational Development"],
-    order: 3,
-  },
-  {
-    id: "b5704e74-80e3-4f50-99ea-056078113cf9",
-    name: "CSS Introduction",
-    issuer: "My Skill",
-    date: "2024",
-    imageUrl: "/images/certifications/css-introduction_myskill.png",
-    credentialUrl:
-      "https://drive.google.com/file/d/1gxOeu47xHyC2YQ9iSuQkEVBNeyv0LI3D/view?usp=drivesdk",
-    description:
-      "Introduction to CSS fundamentals, including styling, layouts, and responsive design techniques for web development.",
-    skills: ["CSS3", "HTML5", "Web Development"],
     order: 4,
   },
 ];

@@ -3,6 +3,72 @@ import { Project } from "../types";
 export const projects: Project[] = [
   // Featured projects
   {
+    id: "59b3476b-1bf9-4408-8115-7393900d3c0d",
+    featured: true,
+    title: "Arsis",
+    description:
+      "An internship management platform for schools and institutions, covering placement, assessment, and certificates in one place.",
+    longDescription: `Arsis helps schools and institutions run their student internship programs (PKL/magang) from start to finish. I develop it at PT Efea Inovasi Solusi.
+
+**The Problem**
+An internship program involves students, teachers, companies, scores, and official letters. Arsis keeps them in one system, so a school can see at a glance who has not been placed and which scores are still missing.
+
+**Key Features**
+- **Placement**: Assign students to companies with a supervisor and examiner, then follow each placement on a table or kanban board.
+- **Assessment**: Flexible templates with components, grade scales, and scores per learning objective.
+- **Documents**: A print designer for certificates and score sheets, plus request letters from the school's own Word templates.
+- **Excel Import and Export**: Bulk import for students, staff, and partner companies, and score exports per student.
+- **Dashboard**: Progress of the current program, placement status, and a map of partner companies.
+
+**Technical Highlights**
+Built with Laravel 12 and PostgreSQL. Many institutions share one application, and row-level security in the database keeps each institution's data separate. The interface uses Tabler and is available in Indonesian and English.`,
+    technologies: [
+      "laravel",
+      "php",
+      "postgresql",
+      "tabler",
+      "jquery",
+      "docker",
+    ],
+    category: "Website Application",
+    year: "2026",
+    order: 0,
+    imageUrl: "/images/projects/arsis.png",
+  },
+  {
+    id: "5007b31f-2345-4e52-9a91-159a885b5ba7",
+    featured: true,
+    title: "BO Perpus",
+    description:
+      "A multi-tenant backoffice where digital libraries manage their books, members, local content, and reports.",
+    longDescription: `BO Perpus is the backoffice behind a digital library service. I work on it during my internship at PT Enam Kubuku Indonesia, where I lead a team of 5 interns, including myself, as project manager.
+
+**The Problem**
+Every library has its own members, collection, look, and staff. BO Perpus lets each library manage all of that in one place without seeing the data of other libraries.
+
+**Key Features**
+- **Members**: Registration, bulk import, active and expired status, and last activity.
+- **Collection**: Book lists, recommendations for titles the library does not own yet, and donation plans.
+- **Local Content**: Upload and organize the library's own documents in folders.
+- **App Content**: Banners, news, digital shelves, and notifications for the library's app.
+- **Reports**: Reading, visitor, and content order reports with charts and export.
+- **Permissions**: Separate rights to view, add, edit, delete, export, and import for every menu.
+
+**Technical Highlights**
+Built with Laravel 11 on a multi-tenant database, with Tailwind CSS and Alpine.js for the interface. Main workflows are covered by PHPUnit feature tests and Playwright end-to-end tests.`,
+    technologies: [
+      "laravel",
+      "php",
+      "tailwindcss",
+      "alpinejs",
+      "playwright",
+    ],
+    category: "Website Application",
+    year: "2026",
+    order: 1,
+    imageUrl: "/images/projects/backoffice.png",
+  },
+  {
     id: "46e9abbb-1408-4839-b7c8-fc17cd0deb47",
     featured: true,
     title: "Mora",
@@ -36,7 +102,7 @@ Built on a React + Vite frontend with TypeScript, a Laravel PHP backend serving 
     ],
     category: "Website Application",
     year: "2026",
-    order: 0,
+    order: 2,
     imageUrl: "/images/projects/mora.png",
     githubUrl: "https://github.com/ahmadrizal1st/mora",
   },
@@ -69,7 +135,7 @@ The application is built with Next.js (App Router) for server-side rendering and
     ],
     category: "Website Application",
     year: "2025",
-    order: 1,
+    order: 3,
     imageUrl: "/images/projects/humanika.png",
     githubUrl: "https://github.com/ahmadrizal1st/website-humanika",
   },
@@ -95,13 +161,13 @@ Built natively in Kotlin following the MVVM architecture pattern with Android Je
     technologies: ["kotlin", "firebase", "room", "sqlite"],
     category: "Mobile Application",
     year: "2025",
-    order: 2,
+    order: 4,
     imageUrl: "/images/projects/keeper-app.png",
     githubUrl: "https://github.com/ahmadrizal1st/keeper-app",
   },
   {
     id: "a7bbeaa2-1c20-4649-a9a9-c58cfcd79f08",
-    featured: true,
+    featured: false,
     title: "Cadira Rental",
     description:
       "Created a Car Rental Management System in Java with MVC architecture  streamlining vehicle tracking and transaction processing.",
@@ -124,7 +190,7 @@ Built with Java Swing and JavaFX components, the interface uses a tabbed navigat
     technologies: ["mysql", "mvc", "javafx", "swing"],
     category: "Desktop Application",
     year: "2025",
-    order: 3,
+    order: 5,
     imageUrl: "/images/projects/cardira-rental.png",
     githubUrl: "https://github.com/ahmadrizal1st/cadira-rental",
   },
@@ -153,7 +219,7 @@ Developed with a custom WordPress child theme for design flexibility while maint
     technologies: ["wordpress", "cms", "php"],
     category: "Website Application",
     year: "2024",
-    order: 4,
+    order: 6,
     imageUrl: "/images/projects/cengkrem.jpeg",
     githubUrl: "https://cengkrem.id",
   },
@@ -179,7 +245,7 @@ Built with PHP following the MVC architectural pattern for clean separation of c
     technologies: ["mysql", "mvc", "php", "javascript"],
     category: "Website Application",
     year: "2025",
-    order: 5,
+    order: 7,
     imageUrl: "/images/projects/wijaya-kusuma-craft.jpeg",
     githubUrl: "https://github.com/ahmadrizal1st/wkc-finance-dashboard",
   },
@@ -208,7 +274,7 @@ PostgreSQL persists all link metadata and analytics events. Redis caches active 
     technologies: ["react", "typescript", "vite", "go", "redis", "postgres"],
     category: "Website Application",
     year: "2025",
-    order: 6,
+    order: 8,
     imageUrl: "/images/projects/trimurl.png",
     githubUrl: "https://github.com/ahmadrizal1st/trimurl",
   },
@@ -235,7 +301,7 @@ Built on Laravel (PHP) following repository and service patterns for clean busin
     technologies: ["laravel", "mysql", "filament", "docker"],
     category: "Website Application",
     year: "2025",
-    order: 7,
+    order: 9,
     imageUrl: "/images/projects/aquafin.png",
     githubUrl: "https://github.com/ahmadrizal1st/aquafin",
   },
@@ -264,7 +330,7 @@ Ideal for developers building and testing n8n automation workflows that integrat
     technologies: ["n8n", "docker", "ngrok"],
     category: "Website Application",
     year: "2025",
-    order: 8,
+    order: 10,
     imageUrl: "/images/projects/tun8n.png",
     githubUrl: "https://github.com/ahmadrizal1st/tun8n",
   },
@@ -293,13 +359,13 @@ Structured following idiomatic Go conventions clean package organization, interf
     technologies: ["golang", "postgres", "redis"],
     category: "API",
     year: "2025",
-    order: 9,
+    order: 11,
     imageUrl: "/images/projects/url-shortener.png",
     githubUrl: "https://github.com/ahmadrizal1st/url-shortener",
   },
   {
     id: "0e81adb3-c021-48ef-8d64-137acb8d0dba",
-    featured: true,
+    featured: false,
     title: "Nitisaka Studio",
     description:
       "A showcase, portfolio, and template marketplace platform for Nitisaka Studio built with Astro Island Architecture, Supabase, and Cloudflare R2.",
@@ -334,7 +400,7 @@ Astro v5 + React v19 + TypeScript on the frontend, Supabase (PostgreSQL + Auth) 
     ],
     category: "Website Application",
     year: "2026",
-    order: 10,
+    order: 12,
     imageUrl: "/images/projects/nitisaka.png",
     demoUrl: "https://nitisakastudio.com",
   },

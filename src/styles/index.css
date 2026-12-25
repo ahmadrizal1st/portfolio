@@ -9,12 +9,121 @@
   html,
   body {
     @apply bg-background text-foreground;
-    cursor: url("/cursor/cursor.ico") 0 0, auto !important;
+    cursor: url("/cursor/rocket.png") 2 2, auto;
+    cursor: image-set(url("/cursor/rocket.png") 1x, url("/cursor/rocket@2x.png") 2x) 2 2, auto;
+  }
+  /* motion measures scroll offsets against a positioned root */
+  html {
+    position: relative;
   }
   a,
   button,
-  a:hover,
-  button:hover {
-    cursor: url("/cursor/cursor.ico") 0 0, auto !important;
+  [class~="cursor-pointer"] {
+    cursor: url("/cursor/planet.png") 16 16, pointer;
+    cursor: image-set(url("/cursor/planet.png") 1x, url("/cursor/planet@2x.png") 2x) 16 16, pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .twinkle {
+    animation: twinkle 5s ease-in-out infinite;
+  }
+  .orbiting {
+    animation: orbit linear infinite;
+  }
+}
+
+/* keeps planets spread along their orbits when motion is off */
+.orbiting {
+  offset-distance: 70%;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* opening intro, switched on by lib/intro.ts */
+html[data-intro] {
+  pointer-events: none;
+}
+/* no sections yet: keeps /#about style links at the hero until the intro ends */
+html[data-intro] section ~ section {
+  display: none;
+}
+html[data-intro] .intro-avatar {
+  animation: intro-land 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+html[data-intro] .intro-orbit {
+  stroke-dasharray: 1;
+  animation: intro-draw 0.6s 0.25s ease-in-out both;
+}
+html[data-intro] .orbiting > circle {
+  animation: intro-fade 0.3s 0.75s both;
+}
+html[data-intro] .intro-ignite {
+  animation: intro-fade 0.5s 0.6s both;
+}
+html[data-intro] .intro-rise {
+  animation: intro-rise 0.5s 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html[data-intro="wait"] * {
+  animation-play-state: paused !important;
+}
+
+/* card image growing into the detail page */
+::view-transition-group(project-image) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* the card crops the image differently, so crop instead of stretching */
+::view-transition-old(project-image),
+::view-transition-new(project-image) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes intro-land {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -25deg;
+  }
+}
+@keyframes intro-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }

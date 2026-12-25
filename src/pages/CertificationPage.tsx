@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
-import { Award, ExternalLink, Calendar } from "lucide-react";
+import { Award, ExternalLink, Calendar } from "../components/icons";
+import { SectionHeading } from "../components/SectionHeading";
 import { certifications } from "../lib/data";
 import { useState } from "react";
 import { Certification } from "../lib/types";
@@ -15,49 +16,38 @@ export function CertificationPage() {
   const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
 
   return (
-    <div className="min-h-screen py-16">
+    <section
+      id="certification"
+      className="scroll-mt-4 py-20 md:py-28 border-t border-border"
+    >
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
-        >
-          <h1 className="text-5xl md:text-6xl font-black mb-4 flex items-center gap-4">
-            <Award size={48} />
-            Certifications
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            Professional certifications and achievements that validate my
-            expertise.
-          </p>
-        </motion.div>
+        <SectionHeading
+          sticker="medal"
+          title="Recognition"
+          description="Awards, conference participation, and grants."
+        />
 
         {/* Certifications Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {certifications.map((cert, index) => (
             <motion.div
               key={cert.id}
               initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="border-2 border-border p-6 bg-card hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] transition-all min-h-[500px] flex flex-col cursor-pointer"
+              className="border border-border p-5 bg-card hover:border-ring transition-all flex flex-col cursor-pointer rounded-lg"
               onClick={() => setSelectedCert(cert)}
             >
-              {/* Icon */}
-              <div className="mb-6">
-                <Award size={48} strokeWidth={2} className="text-foreground" />
-              </div>
-
               {/* Content */}
               <h3
-                className="text-2xl font-black mb-3 line-clamp-1"
+                className="text-lg font-normal mb-3 line-clamp-1"
                 title={cert.name}
               >
                 {cert.name}
               </h3>
               <p
-                className="text-lg text-muted-foreground mb-4 line-clamp-1"
+                className="text-sm text-muted-foreground mb-4 line-clamp-1"
                 title={cert.issuer}
               >
                 {cert.issuer}
@@ -73,20 +63,21 @@ export function CertificationPage() {
                 <img
                   src={cert.imageUrl}
                   alt={`${cert.name} certificate`}
-                  className="w-full aspect-[4/3] object-cover border-2 border-border mb-4"
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover border border-border mb-4 rounded-md"
                 />
               ) : (
-                <div className="w-full aspect-[4/3] bg-muted border-2 border-border mb-4 flex items-center justify-center">
-                  <Award size={48} className="text-muted-foreground" />
+                <div className="w-full aspect-[4/3] bg-muted border border-border mb-4 flex items-center justify-center rounded-md">
+                  <Award size={24} className="text-muted-foreground" />
                 </div>
               )}
 
               {cert.description && cert.description.trim().length > 0 ? (
-                <p className="text-muted-foreground mb-4 text-justify flex-grow line-clamp-2">
+                <p className="text-muted-foreground mb-4 flex-grow line-clamp-2">
                   {cert.description}
                 </p>
               ) : (
-                <p className="text-muted-foreground mb-4 text-justify flex-grow">
+                <p className="text-muted-foreground mb-4 flex-grow">
                   No description available.
                 </p>
               )}
@@ -94,7 +85,7 @@ export function CertificationPage() {
               {/* Credential Info */}
               {cert.credentialId && (
                 <p className="text-sm text-muted-foreground mb-2">
-                  <span className="font-bold">Credential ID:</span>{" "}
+                  <span className="font-medium">Credential ID:</span>{" "}
                   {cert.credentialId}
                 </p>
               )}
@@ -105,7 +96,7 @@ export function CertificationPage() {
                   {cert.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="bg-primary text-primary-foreground px-2 py-1 text-sm"
+                      className="px-2 py-1 text-xs rounded bg-muted text-foreground font-mono"
                     >
                       {skill}
                     </span>
@@ -119,7 +110,7 @@ export function CertificationPage() {
                   href={cert.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm hover:underline mt-4 border-t-2 border-border pt-4"
+                  className="inline-flex items-center gap-2 text-sm hover:underline mt-4 border-t border-border pt-4"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <ExternalLink size={16} />
@@ -135,23 +126,23 @@ export function CertificationPage() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 p-8 border-2 border-border bg-muted"
+          className="mt-10 p-5 border border-border bg-muted rounded-lg"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
             <div>
-              <div className="text-5xl font-black mb-2">
+              <div className="text-3xl font-normal mb-2">
                 {certifications.length}
               </div>
               <div className="text-muted-foreground">Total Certifications</div>
             </div>
             <div>
-              <div className="text-5xl font-black mb-2">
+              <div className="text-3xl font-normal mb-2">
                 {new Set(certifications.flatMap((c) => c.skills)).size}
               </div>
               <div className="text-muted-foreground">Verified Skills</div>
             </div>
             <div>
-              <div className="text-5xl font-black mb-2">
+              <div className="text-3xl font-normal mb-2">
                 {new Set(certifications.map((c) => c.issuer)).size}
               </div>
               <div className="text-muted-foreground">Issuing Organizations</div>
@@ -177,10 +168,10 @@ export function CertificationPage() {
                   <img
                     src={selectedCert.imageUrl}
                     alt={`${selectedCert.name} certificate`}
-                    className="w-full aspect-[4/3] object-cover border-2 border-border mb-4"
+                    className="w-full aspect-[4/3] object-cover border border-border mb-4 rounded-md"
                   />
                 )}
-                <p className="text-muted-foreground mb-4 text-justify">
+                <p className="text-muted-foreground mb-4">
                   {selectedCert.description}
                 </p>
                 <div className="mb-4">
@@ -188,7 +179,7 @@ export function CertificationPage() {
                     {selectedCert.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="bg-primary text-primary-foreground px-2 py-1 text-sm"
+                        className="px-2 py-1 text-xs rounded bg-muted text-foreground font-mono"
                       >
                         {skill}
                       </span>
@@ -197,7 +188,7 @@ export function CertificationPage() {
                 </div>
                 {selectedCert.credentialId && (
                   <p className="text-sm text-muted-foreground mb-2">
-                    <span className="font-bold">Credential ID:</span>{" "}
+                    <span className="font-medium">Credential ID:</span>{" "}
                     {selectedCert.credentialId}
                   </p>
                 )}
@@ -217,6 +208,6 @@ export function CertificationPage() {
           </DialogContent>
         </Dialog>
       </div>
-    </div>
+    </section>
   );
 }

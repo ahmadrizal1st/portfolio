@@ -1,6 +1,8 @@
 export interface Skill {
   name: string;
   logoUrl: string;
+  /** black logo, inverted in dark mode */
+  isBlack?: boolean;
 }
 
 export const skills: Skill[] = [
@@ -68,6 +70,7 @@ export const skills: Skill[] = [
     name: "GitHub",
     logoUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+    isBlack: true,
   },
   {
     name: "Figma",
@@ -90,11 +93,6 @@ export const skills: Skill[] = [
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   },
   {
-    name: "AWS",
-    logoUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
-  },
-  {
     name: "Google",
     logoUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-plain.svg",
@@ -108,6 +106,7 @@ export const skills: Skill[] = [
     name: "SQLite",
     logoUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-plain.svg",
+    isBlack: true,
   },
   {
     name: "Android",

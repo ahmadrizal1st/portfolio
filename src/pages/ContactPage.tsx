@@ -1,21 +1,12 @@
 import { motion } from "motion/react";
-import { Mail, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "../components/icons";
+import { Astronaut3D } from "../components/Astronaut3D";
+import { SectionHeading } from "../components/SectionHeading";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { useState } from "react";
 import { personalInfo } from "../lib/data";
 import { Button } from "../components/Button";
-import { sendContactEmail } from "../lib/emailService";
-
-// Zod schema for form validation
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  subject: z.string().min(5, "Subject must be at least 5 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+import { sendContactEmail, type ContactFormData } from "../lib/emailService";
 
 export function ContactPage() {
   const [submitStatus, setSubmitStatus] = useState<
@@ -33,54 +24,43 @@ export function ContactPage() {
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
 
-    const result = await sendContactEmail(data);
-
-    if (result.success) {
-      console.log("Email sent successfully:", result.data);
-      setSubmitStatus("success");
-      reset();
-    } else {
-      console.error("Failed to send email:", result.error);
-      setSubmitStatus("error");
-    }
+    const sent = await sendContactEmail(data);
+    setSubmitStatus(sent ? "success" : "error");
+    if (sent) reset();
 
     setTimeout(() => setSubmitStatus("idle"), 5000);
     setIsSubmitting(false);
   };
 
   return (
-    <div className="min-h-screen py-16">
+    <section
+      id="contact"
+      className="scroll-mt-4 py-20 md:py-28 border-t border-border"
+    >
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
-        >
-          <h1 className="text-5xl md:text-6xl font-black mb-4 flex items-center gap-4">
-            <Mail size={48} />
-            Get In Touch
-          </h1>
-          <p className="text-xl text-gray-700 dark:text-gray-300 max-w-3xl">
-            Have a project in mind or want to collaborate? I'd love to hear from
-            you!
-          </p>
-        </motion.div>
+        <SectionHeading
+          figure={
+            <Astronaut3D className="size-28 flex-shrink-0 sm:-mt-16 sm:-mb-16 sm:size-80" />
+          }
+          title="Let's talk"
+          description="Have a role, a project, or a question? Send a message and I'll reply within 1–2 days."
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-5">
           {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <div className="border-2 border-black dark:border-white p-8 bg-white dark:bg-black">
-              <h2 className="text-2xl font-black mb-6">Send Me a Message</h2>
+            <div className="border border-border p-5 bg-card rounded-lg">
+              <h3 className="text-lg font-normal mb-6">Send Me a Message</h3>
 
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="name" className="block font-bold mb-2">
+                  <label htmlFor="name" className="block font-medium mb-2">
                     Name *
                   </label>
                   <input
@@ -93,7 +73,8 @@ export function ContactPage() {
                     })}
                     type="text"
                     id="name"
-                    className="w-full px-4 py-3 border-2 border-black dark:border-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white bg-white dark:bg-black text-black dark:text-white"
+                    maxLength={100}
+                    className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
                     placeholder="Your name"
                   />
                   {errors.name && (
@@ -105,20 +86,20 @@ export function ContactPage() {
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="email" className="block font-bold mb-2">
+                  <label htmlFor="email" className="block font-medium mb-2">
                     Email *
                   </label>
                   <input
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
-                        value: /^\S+@\S+$/i,
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                         message: "Please enter a valid email",
                       },
                     })}
                     type="email"
                     id="email"
-                    className="w-full px-4 py-3 border-2 border-black dark:border-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white bg-white dark:bg-black text-black dark:text-white"
+                    className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
                     placeholder="your.email@example.com"
                   />
                   {errors.email && (
@@ -130,7 +111,7 @@ export function ContactPage() {
 
                 {/* Subject Field */}
                 <div>
-                  <label htmlFor="subject" className="block font-bold mb-2">
+                  <label htmlFor="subject" className="block font-medium mb-2">
                     Subject *
                   </label>
                   <input
@@ -143,7 +124,8 @@ export function ContactPage() {
                     })}
                     type="text"
                     id="subject"
-                    className="w-full px-4 py-3 border-2 border-black dark:border-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white bg-white dark:bg-black text-black dark:text-white"
+                    maxLength={120}
+                    className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
                     placeholder="What's this about?"
                   />
                   {errors.subject && (
@@ -155,7 +137,7 @@ export function ContactPage() {
 
                 {/* Message Field */}
                 <div>
-                  <label htmlFor="message" className="block font-bold mb-2">
+                  <label htmlFor="message" className="block font-medium mb-2">
                     Message *
                   </label>
                   <textarea
@@ -167,8 +149,9 @@ export function ContactPage() {
                       },
                     })}
                     id="message"
+                    maxLength={5000}
                     rows={6}
-                    className="w-full px-4 py-3 border-2 border-black dark:border-white focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white resize-none bg-white dark:bg-black text-black dark:text-white"
+                    className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring resize-none bg-card text-foreground rounded-md"
                     placeholder="Tell me about your project..."
                   />
                   {errors.message && (
@@ -200,7 +183,7 @@ export function ContactPage() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-green-100 dark:bg-green-900 border-2 border-green-600 dark:border-green-400 text-green-800 dark:text-green-200"
+                    className="p-4 bg-green-100 dark:bg-green-900 border border-green-600 dark:border-green-400 text-green-800 dark:text-green-200 rounded-lg"
                   >
                     Message sent successfully! I'll get back to you soon.
                   </motion.div>
@@ -210,9 +193,13 @@ export function ContactPage() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-red-100 dark:bg-red-900 border-2 border-red-600 dark:border-red-400 text-red-800 dark:text-red-200"
+                    className="p-4 bg-red-100 dark:bg-red-900 border border-red-600 dark:border-red-400 text-red-800 dark:text-red-200 rounded-lg"
                   >
-                    Something went wrong. Please try again.
+                    Something went wrong. Please try again, or email me at{" "}
+                    <a href={`mailto:${personalInfo.email}`} className="underline">
+                      {personalInfo.email}
+                    </a>
+                    .
                   </motion.div>
                 )}
               </form>
@@ -222,22 +209,23 @@ export function ContactPage() {
           {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="space-y-8"
           >
             {/* Contact Details */}
-            <div className="border-2 border-black dark:border-white p-8 bg-gray-50 dark:bg-black">
-              <h2 className="text-2xl font-black mb-6">Contact Information</h2>
+            <div className="border border-border p-5 bg-card rounded-lg">
+              <h3 className="text-lg font-normal mb-6">Contact Information</h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <Mail className="flex-shrink-0 mt-1" size={24} />
                   <div>
-                    <div className="font-bold mb-1">Email</div>
+                    <div className="font-medium mb-1">Email</div>
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="text-gray-700 dark:text-gray-300 hover:underline"
+                      className="text-muted-foreground hover:underline"
                     >
                       {personalInfo.email}
                     </a>
@@ -246,12 +234,12 @@ export function ContactPage() {
 
                 {personalInfo.phone && (
                   <div className="flex items-start gap-4">
-                    <Mail className="flex-shrink-0 mt-1" size={24} />
+                    <Phone className="flex-shrink-0 mt-1" size={24} />
                     <div>
-                      <div className="font-bold mb-1">Phone</div>
+                      <div className="font-medium mb-1">Phone</div>
                       <a
                         href={`tel:${personalInfo.phone}`}
-                        className="text-gray-700 dark:text-gray-300 hover:underline"
+                        className="text-muted-foreground hover:underline"
                       >
                         {personalInfo.phone}
                       </a>
@@ -262,8 +250,8 @@ export function ContactPage() {
                 <div className="flex items-start gap-4">
                   <MapPin className="flex-shrink-0 mt-1" size={24} />
                   <div>
-                    <div className="font-bold mb-1">Location</div>
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <div className="font-medium mb-1">Location</div>
+                    <p className="text-muted-foreground">
                       {personalInfo.location}
                     </p>
                   </div>
@@ -272,18 +260,18 @@ export function ContactPage() {
             </div>
 
             {/* Note */}
-            <div className="border-2 border-black dark:border-white p-8 bg-white dark:bg-black">
-              <h3 className="text-xl font-black mb-4">Response Time</h3>
-              <p className="text-gray-700 dark:text-gray-300">
+            <div className="border border-border p-5 bg-card rounded-lg">
+              <h4 className="text-base font-normal mb-4">Response Time</h4>
+              <p className="text-muted-foreground">
                 I typically respond to messages within 24-48 hours. For urgent
                 inquiries, please mention "URGENT" in the subject line.
               </p>
             </div>
 
             {/* Alternative Contact */}
-            <div className="border-2 border-black dark:border-white p-8 bg-black dark:bg-white text-white dark:text-black">
-              <h3 className="text-xl font-black mb-4">Prefer Another Way?</h3>
-              <p className="mb-4 text-gray-300 dark:text-gray-700">
+            <div className="border border-border p-5 bg-card rounded-lg">
+              <h4 className="text-base font-normal mb-4">Prefer Another Way?</h4>
+              <p className="mb-4 text-muted-foreground">
                 Feel free to reach out to me on social media or schedule a call
                 at your convenience.
               </p>
@@ -313,6 +301,6 @@ export function ContactPage() {
           </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

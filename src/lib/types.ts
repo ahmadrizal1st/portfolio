@@ -49,6 +49,20 @@ export interface Project {
   order: number;
 }
 
+export interface Paper {
+  id: string;
+  title: string;
+  authors: string[];
+  venue: string;
+  date: string;
+  doi?: string;
+  /** only for papers whose license allows sharing the file */
+  pdf?: string;
+  license?: "by-sa" | "by-nc-sa";
+  abstract?: string;
+  order: number;
+}
+
 export interface PersonalInfo {
   name: string;
   title: string;
@@ -60,13 +74,3 @@ export interface PersonalInfo {
   linkedin?: string;
   website?: string;
 }
-
-export type PageType =
-  | "splash"
-  | "home"
-  | "about"
-  | "experience"
-  | "certification"
-  | "project"
-  | "project-detail"
-  | "contact";
