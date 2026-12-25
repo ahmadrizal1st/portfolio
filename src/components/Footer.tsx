@@ -4,8 +4,10 @@ import { personalInfo } from "../lib/data";
 import { sections } from "../lib/sections";
 import { GrainFrame } from "./GrainFrame";
 import { SpacetimeGrid } from "./SpacetimeGrid";
+import { useLang } from "../lib/i18n";
 
 export function Footer() {
+  const { t } = useLang();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -28,7 +30,7 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="font-normal text-base mb-4 text-foreground">
-              Quick Links
+              {t("Quick Links", "Tautan")}
             </h3>
             <nav className="space-y-2">
               {sections.map((section) => (
@@ -37,7 +39,7 @@ export function Footer() {
                   to={`/#${section.id}`}
                   className="block hover:underline text-muted-foreground"
                 >
-                  {section.label}
+                  {t(section.label, section.labelId)}
                 </Link>
               ))}
             </nav>
@@ -45,7 +47,7 @@ export function Footer() {
 
           {/* Contact & Social */}
           <div>
-            <h3 className="font-normal text-base mb-4">Connect</h3>
+            <h3 className="font-normal text-base mb-4">{t("Connect", "Terhubung")}</h3>
             <div className="space-y-3">
               <a
                 href={`mailto:${personalInfo.email}`}
@@ -96,7 +98,7 @@ export function Footer() {
 
         <div className="mt-8 text-center text-sm text-muted-foreground">
           <p>
-            &copy; {currentYear} {personalInfo.name}. All rights reserved.
+            &copy; {currentYear} {personalInfo.name}. {t("All rights reserved.", "Hak cipta dilindungi.")}
           </p>
         </div>
       </div>

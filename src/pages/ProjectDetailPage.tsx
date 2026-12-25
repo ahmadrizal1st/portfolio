@@ -11,11 +11,15 @@ import {
   Send,
   Code,
 } from "../components/icons";
-import { personalInfo, projects } from "../lib/data";
+import { personalInfo } from "../lib/data";
 import { sendContactEmail, type ContactFormData } from "../lib/emailService";
 import { Button } from "../components/Button";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function ProjectDetailPage() {
+  const { t } = useLang();
+  const { projects } = useData();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const projectId = id;
@@ -45,8 +49,8 @@ export function ProjectDetailPage() {
     return (
       <div className="min-h-screen py-12">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-2xl font-normal mb-4">Project Not Found</h1>
-          <Button onClick={() => navigate("/#project")}>Back to Projects</Button>
+          <h1 className="text-2xl font-normal mb-4">{t("Project Not Found", "Proyek tidak ditemukan")}</h1>
+          <Button onClick={() => navigate("/#project")}>{t("Back to Projects", "Kembali ke Proyek")}</Button>
         </div>
       </div>
     );
@@ -63,7 +67,7 @@ export function ProjectDetailPage() {
           className="flex items-center gap-2 mb-8 hover:underline"
         >
           <ArrowLeft size={20} />
-          Back to Projects
+          {t("Back to Projects", "Kembali ke Proyek")}
         </motion.button>
 
         {/* Header */}
@@ -120,7 +124,7 @@ export function ProjectDetailPage() {
             </div>
 
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h2 className="text-2xl font-normal mb-6">About This Project</h2>
+              <h2 className="text-2xl font-normal mb-6">{t("About This Project", "Tentang Proyek Ini")}</h2>
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <ReactMarkdown 
                   components={{
@@ -136,7 +140,7 @@ export function ProjectDetailPage() {
 
               {/* Technologies Used */}
               <div className="mt-8 pt-8 border-t border-border">
-                <h3 className="text-lg font-normal mb-4">Technologies Used</h3>
+                <h3 className="text-lg font-normal mb-4">{t("Technologies Used", "Teknologi yang Dipakai")}</h3>
                 <div className="flex flex-wrap gap-3">
                   {project.technologies.map((tech) => (
                     <span
@@ -160,7 +164,7 @@ export function ProjectDetailPage() {
           >
             {/* Links */}
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h3 className="text-base font-normal mb-4">Project Links</h3>
+              <h3 className="text-base font-normal mb-4">{t("Project Links", "Tautan Proyek")}</h3>
               <div className="space-y-3">
                 {project.demoUrl && (
                   <a
@@ -170,7 +174,7 @@ export function ProjectDetailPage() {
                     className="flex items-center gap-2 p-3 border border-border hover:bg-accent hover:text-accent-foreground transition-colors rounded-md"
                   >
                     <ExternalLink size={20} />
-                    <span>Live Demo</span>
+                    <span>{t("Live Demo", "Demo Langsung")}</span>
                   </a>
                 )}
                 {project.githubUrl && (
@@ -181,7 +185,7 @@ export function ProjectDetailPage() {
                     className="flex items-center gap-2 p-3 border border-border hover:bg-accent hover:text-accent-foreground transition-colors rounded-md"
                   >
                     <Github size={20} />
-                    <span>View Code</span>
+                    <span>{t("View Code", "Lihat Kode")}</span>
                   </a>
                 )}
                 {project.figmaUrl && (
@@ -192,12 +196,12 @@ export function ProjectDetailPage() {
                     className="flex items-center gap-2 p-3 border border-border hover:bg-accent hover:text-accent-foreground transition-colors rounded-md"
                   >
                     <ExternalLink size={20} />
-                    <span>View in Figma</span>
+                    <span>{t("View in Figma", "Lihat di Figma")}</span>
                   </a>
                 )}
                 {!project.demoUrl && !project.githubUrl && !project.figmaUrl && (
                   <p className="text-muted-foreground text-sm">
-                    Links not available for this project
+                    {t("Links not available for this project", "Tautan belum tersedia untuk proyek ini")}
                   </p>
                 )}
               </div>
@@ -205,17 +209,17 @@ export function ProjectDetailPage() {
 
             {/* Project Info */}
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h3 className="text-base font-normal mb-4">Project Info</h3>
+              <h3 className="text-base font-normal mb-4">{t("Project Info", "Info Proyek")}</h3>
               <div className="space-y-3">
                 <div>
                   <div className="text-sm text-muted-foreground">
-                    Category
+                    {t("Category", "Kategori")}
                   </div>
                   <div className="font-medium">{project.category}</div>
                 </div>
                 <div>
                   <div className="text-sm text-muted-foreground">
-                    Year
+                    {t("Year", "Tahun")}
                   </div>
                   <div className="font-medium">{project.year}</div>
                 </div>
@@ -224,7 +228,7 @@ export function ProjectDetailPage() {
                     Status
                   </div>
                   <div className="font-medium">
-                    {project.featured ? "Featured" : "Completed"}
+                    {project.featured ? t("Featured", "Unggulan") : t("Completed", "Selesai")}
                   </div>
                 </div>
               </div>
@@ -237,27 +241,27 @@ export function ProjectDetailPage() {
               transition={{ delay: 0.1 }}
             >
               <div className="border border-border p-5 bg-card rounded-lg">
-                <h2 className="text-lg font-normal mb-6">Send Feedback</h2>
+                <h2 className="text-lg font-normal mb-6">{t("Send Feedback", "Kirim Masukan")}</h2>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                   {/* Name Field */}
                   <div>
                     <label htmlFor="name" className="block font-medium mb-2">
-                      Name *
+                      {t("Name", "Nama")} *
                     </label>
                     <input
                       {...register("name", {
-                        required: "Name is required",
+                        required: t("Name is required", "Nama wajib diisi"),
                         minLength: {
                           value: 2,
-                          message: "Name must be at least 2 characters",
+                          message: t("Name must be at least 2 characters", "Nama minimal 2 karakter"),
                         },
                       })}
                       type="text"
                       id="name"
                       maxLength={100}
                       className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                      placeholder="Your name"
+                      placeholder={t("Your name", "Nama Anda")}
                     />
                     {errors.name?.message && (
                       <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -269,20 +273,20 @@ export function ProjectDetailPage() {
                   {/* Email Field */}
                   <div>
                     <label htmlFor="email" className="block font-medium mb-2">
-                      Email *
+                      {t("Email", "Email")} *
                     </label>
                     <input
                       {...register("email", {
-                        required: "Email is required",
+                        required: t("Email is required", "Email wajib diisi"),
                         pattern: {
                           value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                          message: "Please enter a valid email",
+                          message: t("Please enter a valid email", "Masukkan email yang valid"),
                         },
                       })}
                       type="email"
                       id="email"
                       className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                      placeholder="your.email@example.com"
+                      placeholder={t("your.email@example.com", "email.anda@contoh.com")}
                     />
                     {errors.email?.message && (
                       <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -294,21 +298,21 @@ export function ProjectDetailPage() {
                   {/* Subject Field */}
                   <div>
                     <label htmlFor="subject" className="block font-medium mb-2">
-                      Subject *
+                      {t("Subject", "Subjek")} *
                     </label>
                     <input
                       {...register("subject", {
-                        required: "Subject is required",
+                        required: t("Subject is required", "Subjek wajib diisi"),
                         minLength: {
                           value: 5,
-                          message: "Subject must be at least 5 characters",
+                          message: t("Subject must be at least 5 characters", "Subjek minimal 5 karakter"),
                         },
                       })}
                       type="text"
                       id="subject"
                       maxLength={120}
                       className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                      placeholder="What's this about?"
+                      placeholder={t("What's this about?", "Tentang apa?")}
                     />
                     {errors.subject?.message && (
                       <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -320,21 +324,21 @@ export function ProjectDetailPage() {
                   {/* Message Field */}
                   <div>
                     <label htmlFor="message" className="block font-medium mb-2">
-                      Message *
+                      {t("Message", "Pesan")} *
                     </label>
                     <textarea
                       {...register("message", {
-                        required: "Message is required",
+                        required: t("Message is required", "Pesan wajib diisi"),
                         minLength: {
                           value: 10,
-                          message: "Message must be at least 10 characters",
+                          message: t("Message must be at least 10 characters", "Pesan minimal 10 karakter"),
                         },
                       })}
                       id="message"
                       maxLength={5000}
                       rows={6}
                       className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring resize-none bg-card text-foreground rounded-md"
-                      placeholder="Tell me about your project..."
+                      placeholder={t("Tell me about your project...", "Ceritakan proyek Anda...")}
                     />
                     {errors.message?.message && (
                       <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -351,11 +355,11 @@ export function ProjectDetailPage() {
                     size="lg"
                   >
                     {isSubmitting ? (
-                      "Sending..."
+                      t("Sending...", "Mengirim...")
                     ) : (
                       <>
                         <Send size={20} />
-                        Send Message
+                        {t("Send Message", "Kirim Pesan")}
                       </>
                     )}
                   </Button>
@@ -367,7 +371,7 @@ export function ProjectDetailPage() {
                       animate={{ opacity: 1, y: 0 }}
                       className="p-4 bg-green-100 dark:bg-green-900 border border-green-600 dark:border-green-400 text-green-800 dark:text-green-200 rounded-lg"
                     >
-                      Message sent successfully! I'll get back to you soon.
+                      {t("Message sent successfully! I'll get back to you soon.", "Pesan terkirim! Saya akan segera membalas.")}
                     </motion.div>
                   )}
 
@@ -377,7 +381,7 @@ export function ProjectDetailPage() {
                       animate={{ opacity: 1, y: 0 }}
                       className="p-4 bg-red-100 dark:bg-red-900 border border-red-600 dark:border-green-400 text-red-800 dark:text-red-200 rounded-lg"
                     >
-                      Something went wrong. Please try again, or email me at{" "}
+                      {t("Something went wrong. Please try again, or email me at", "Terjadi kesalahan. Coba lagi, atau kirim email ke")}{" "}
                       <a href={`mailto:${personalInfo.email}`} className="underline">
                         {personalInfo.email}
                       </a>
@@ -397,7 +401,7 @@ export function ProjectDetailPage() {
           viewport={{ once: true }}
           className="mt-10"
         >
-          <h2 className="text-2xl font-normal mb-8">More Projects</h2>
+          <h2 className="text-2xl font-normal mb-8">{t("More Projects", "Proyek Lainnya")}</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {projects
               .filter((p) => p.id !== projectId)

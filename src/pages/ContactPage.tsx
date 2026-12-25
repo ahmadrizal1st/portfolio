@@ -7,8 +7,10 @@ import { useState } from "react";
 import { personalInfo } from "../lib/data";
 import { Button } from "../components/Button";
 import { sendContactEmail, type ContactFormData } from "../lib/emailService";
+import { useLang } from "../lib/i18n";
 
 export function ContactPage() {
+  const { t } = useLang();
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
@@ -42,8 +44,8 @@ export function ContactPage() {
           figure={
             <Astronaut3D className="size-28 flex-shrink-0 sm:-mt-16 sm:-mb-16 sm:size-80" />
           }
-          title="Let's talk"
-          description="Have a role, a project, or a question? Send a message and I'll reply within 1–2 days."
+          title={t("Let's talk", "Ayo ngobrol")}
+          description={t("Have a role, a project, or a question? Send a message and I'll reply within 1–2 days.", "Punya lowongan, proyek, atau pertanyaan? Kirim pesan, saya balas dalam 1–2 hari.")}
         />
 
         <div className="grid lg:grid-cols-2 gap-5">
@@ -55,27 +57,27 @@ export function ContactPage() {
             transition={{ delay: 0.1 }}
           >
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h3 className="text-lg font-normal mb-6">Send Me a Message</h3>
+              <h3 className="text-lg font-normal mb-6">{t("Send Me a Message", "Kirim Pesan ke Saya")}</h3>
 
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Name Field */}
                 <div>
                   <label htmlFor="name" className="block font-medium mb-2">
-                    Name *
+                    {t("Name", "Nama")} *
                   </label>
                   <input
                     {...register("name", {
-                      required: "Name is required",
+                      required: t("Name is required", "Nama wajib diisi"),
                       minLength: {
                         value: 2,
-                        message: "Name must be at least 2 characters",
+                        message: t("Name must be at least 2 characters", "Nama minimal 2 karakter"),
                       },
                     })}
                     type="text"
                     id="name"
                     maxLength={100}
                     className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                    placeholder="Your name"
+                    placeholder={t("Your name", "Nama Anda")}
                   />
                   {errors.name && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -87,20 +89,20 @@ export function ContactPage() {
                 {/* Email Field */}
                 <div>
                   <label htmlFor="email" className="block font-medium mb-2">
-                    Email *
+                    {t("Email", "Email")} *
                   </label>
                   <input
                     {...register("email", {
-                      required: "Email is required",
+                      required: t("Email is required", "Email wajib diisi"),
                       pattern: {
                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Please enter a valid email",
+                        message: t("Please enter a valid email", "Masukkan email yang valid"),
                       },
                     })}
                     type="email"
                     id="email"
                     className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                    placeholder="your.email@example.com"
+                    placeholder={t("your.email@example.com", "email.anda@contoh.com")}
                   />
                   {errors.email && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -112,21 +114,21 @@ export function ContactPage() {
                 {/* Subject Field */}
                 <div>
                   <label htmlFor="subject" className="block font-medium mb-2">
-                    Subject *
+                    {t("Subject", "Subjek")} *
                   </label>
                   <input
                     {...register("subject", {
-                      required: "Subject is required",
+                      required: t("Subject is required", "Subjek wajib diisi"),
                       minLength: {
                         value: 5,
-                        message: "Subject must be at least 5 characters",
+                        message: t("Subject must be at least 5 characters", "Subjek minimal 5 karakter"),
                       },
                     })}
                     type="text"
                     id="subject"
                     maxLength={120}
                     className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring bg-card text-foreground rounded-md"
-                    placeholder="What's this about?"
+                    placeholder={t("What's this about?", "Tentang apa?")}
                   />
                   {errors.subject && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -138,21 +140,21 @@ export function ContactPage() {
                 {/* Message Field */}
                 <div>
                   <label htmlFor="message" className="block font-medium mb-2">
-                    Message *
+                    {t("Message", "Pesan")} *
                   </label>
                   <textarea
                     {...register("message", {
-                      required: "Message is required",
+                      required: t("Message is required", "Pesan wajib diisi"),
                       minLength: {
                         value: 10,
-                        message: "Message must be at least 10 characters",
+                        message: t("Message must be at least 10 characters", "Pesan minimal 10 karakter"),
                       },
                     })}
                     id="message"
                     maxLength={5000}
                     rows={6}
                     className="w-full px-4 py-3 border border-border focus:outline-none focus:ring-2 focus:ring-ring resize-none bg-card text-foreground rounded-md"
-                    placeholder="Tell me about your project..."
+                    placeholder={t("Tell me about your project...", "Ceritakan proyek Anda...")}
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-600 dark:text-red-400">
@@ -169,11 +171,11 @@ export function ContactPage() {
                   size="lg"
                 >
                   {isSubmitting ? (
-                    "Sending..."
+                    t("Sending...", "Mengirim...")
                   ) : (
                     <>
                       <Send size={20} />
-                      Send Message
+                      {t("Send Message", "Kirim Pesan")}
                     </>
                   )}
                 </Button>
@@ -185,7 +187,7 @@ export function ContactPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 bg-green-100 dark:bg-green-900 border border-green-600 dark:border-green-400 text-green-800 dark:text-green-200 rounded-lg"
                   >
-                    Message sent successfully! I'll get back to you soon.
+                    {t("Message sent successfully! I'll get back to you soon.", "Pesan terkirim! Saya akan segera membalas.")}
                   </motion.div>
                 )}
 
@@ -195,7 +197,7 @@ export function ContactPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 bg-red-100 dark:bg-red-900 border border-red-600 dark:border-red-400 text-red-800 dark:text-red-200 rounded-lg"
                   >
-                    Something went wrong. Please try again, or email me at{" "}
+                    {t("Something went wrong. Please try again, or email me at", "Terjadi kesalahan. Coba lagi, atau kirim email ke")}{" "}
                     <a href={`mailto:${personalInfo.email}`} className="underline">
                       {personalInfo.email}
                     </a>
@@ -216,7 +218,7 @@ export function ContactPage() {
           >
             {/* Contact Details */}
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h3 className="text-lg font-normal mb-6">Contact Information</h3>
+              <h3 className="text-lg font-normal mb-6">{t("Contact Information", "Informasi Kontak")}</h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -236,7 +238,7 @@ export function ContactPage() {
                   <div className="flex items-start gap-4">
                     <Phone className="flex-shrink-0 mt-1" size={24} />
                     <div>
-                      <div className="font-medium mb-1">Phone</div>
+                      <div className="font-medium mb-1">{t("Phone", "Telepon")}</div>
                       <a
                         href={`tel:${personalInfo.phone}`}
                         className="text-muted-foreground hover:underline"
@@ -250,7 +252,7 @@ export function ContactPage() {
                 <div className="flex items-start gap-4">
                   <MapPin className="flex-shrink-0 mt-1" size={24} />
                   <div>
-                    <div className="font-medium mb-1">Location</div>
+                    <div className="font-medium mb-1">{t("Location", "Lokasi")}</div>
                     <p className="text-muted-foreground">
                       {personalInfo.location}
                     </p>
@@ -261,19 +263,17 @@ export function ContactPage() {
 
             {/* Note */}
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h4 className="text-base font-normal mb-4">Response Time</h4>
+              <h4 className="text-base font-normal mb-4">{t("Response Time", "Waktu Balasan")}</h4>
               <p className="text-muted-foreground">
-                I typically respond to messages within 24-48 hours. For urgent
-                inquiries, please mention "URGENT" in the subject line.
+                {t('I typically respond to messages within 24-48 hours. For urgent inquiries, please mention "URGENT" in the subject line.', 'Biasanya saya membalas dalam 24-48 jam. Untuk hal mendesak, tulis "URGENT" di subjek.')}
               </p>
             </div>
 
             {/* Alternative Contact */}
             <div className="border border-border p-5 bg-card rounded-lg">
-              <h4 className="text-base font-normal mb-4">Prefer Another Way?</h4>
+              <h4 className="text-base font-normal mb-4">{t("Prefer Another Way?", "Lewat cara lain?")}</h4>
               <p className="mb-4 text-muted-foreground">
-                Feel free to reach out to me on social media or schedule a call
-                at your convenience.
+                {t("Feel free to reach out to me on social media or schedule a call at your convenience.", "Silakan hubungi saya lewat media sosial atau jadwalkan panggilan.")}
               </p>
               <div className="space-y-2">
                 {personalInfo.linkedin && (

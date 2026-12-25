@@ -218,11 +218,11 @@ Guided students to develop digital literacy, improve their computer proficiency,
   {
     id: "c827b135-420c-4603-b46e-4269af4c3f43",
     year: "2025",
-    position: "Documentation Design and Publication AKPRIND SPORT WEEK 2025",
+    position: "Documentation Coordinator, AKPRIND Sport Week 2025",
     company: "Universitas AKPRIND Indonesia",
     location: "Yogyakarta, Indonesia",
     imageUrl: "/images/experience/akprindsportweek.png",
-    duration: "June 2025 - July 2025",
+    duration: "July 2025",
     description: `Documentation Design and Publication for the AKPRIND Sport Week event, featuring 6 sports branches: futsal, chess, table tennis, badminton, volleyball, and e-sports (Mobile Legends), held over 6 days from July 18 to 23, 2025. Full documentation available on Instagram @akprindsportweek.`,
     achievements: [
       "Created documentation designs for internal and external organizational needs",
@@ -342,7 +342,7 @@ Universitas AKPRIND Indonesia
   {
     id: "38e8608f-1222-4af0-b1ed-bc5ae5608e2b",
     year: "2025",
-    position: "Secretary",
+    position: "General Secretary",
     company: "HUMANIKA | Universitas AKPRIND Indonesia",
     location: "Yogyakarta, Indonesia",
     imageUrl: "/images/experience/humanika.png",

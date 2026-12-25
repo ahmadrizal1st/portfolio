@@ -4,6 +4,8 @@ import { Link, useLocation } from "react-router-dom";
 import { sections } from "../lib/sections";
 import { Award, BookOpen, Briefcase, Code, Home, Mail, User } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
+import { LangToggle } from "./LangToggle";
+import { useLang } from "../lib/i18n";
 
 const icons = {
   about: User,
@@ -15,10 +17,11 @@ const icons = {
 };
 
 const navItems = [
-  { id: "", label: "Home", path: "/", Icon: Home },
-  ...sections.map(({ id, label }) => ({
+  { id: "", label: "Home", labelId: "Beranda", path: "/", Icon: Home },
+  ...sections.map(({ id, label, labelId }) => ({
     id,
     label,
+    labelId,
     path: `/#${id}`,
     Icon: icons[id],
   })),
@@ -47,6 +50,7 @@ function useActiveSection() {
 }
 
 export function BottomNav() {
+  const { t } = useLang();
   const activeSection = useActiveSection();
 
   return (
@@ -59,7 +63,8 @@ export function BottomNav() {
         viewTransitionName: "bottom-nav",
       }}
     >
-      {navItems.map(({ id, label, path, Icon }) => {
+      {navItems.map(({ id, label: en, labelId, path, Icon }) => {
+        const label = t(en, labelId);
         const active = activeSection === id;
         return (
           <Link
@@ -67,7 +72,7 @@ export function BottomNav() {
             to={path}
             aria-label={label}
             aria-current={active ? "true" : undefined}
-            className={`relative flex h-11 w-10 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors sm:h-12 sm:w-18 ${
+            className={`relative flex h-11 w-9 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors sm:h-12 sm:w-18 ${
               active
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -85,6 +90,7 @@ export function BottomNav() {
         );
       })}
       <ThemeToggle />
+      <LangToggle />
     </nav>
   );
 }

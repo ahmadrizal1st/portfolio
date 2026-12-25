@@ -1,12 +1,15 @@
 import { motion } from "motion/react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar, ExternalLink } from "../components/icons";
-import { papers } from "../lib/data";
 import { PaperAuthors } from "../components/PaperAuthors";
 import { PdfActions } from "../components/PdfActions";
 import { PdfPages } from "../components/PdfPages";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function PaperDetailPage() {
+  const { t } = useLang();
+  const { papers } = useData();
   const { id } = useParams<{ id: string }>();
   const paper = papers.find((p) => p.id === id);
 
@@ -18,11 +21,11 @@ export function PaperDetailPage() {
           className="inline-flex items-center gap-2 mb-8 hover:underline"
         >
           <ArrowLeft size={20} />
-          Back to Papers
+          {t("Back to Papers", "Kembali ke Publikasi")}
         </Link>
 
         {!paper ? (
-          <h1 className="text-2xl font-normal">Paper Not Found</h1>
+          <h1 className="text-2xl font-normal">{t("Paper Not Found", "Publikasi tidak ditemukan")}</h1>
         ) : (
           <motion.article
             initial={{ opacity: 0, y: 20 }}
@@ -44,7 +47,7 @@ export function PaperDetailPage() {
 
             {paper.abstract && (
               <div className="border border-border p-5 mb-8 rounded-lg">
-                <h2 className="text-lg font-normal mb-4">Abstract</h2>
+                <h2 className="text-lg font-normal mb-4">{t("Abstract", "Abstrak")}</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {paper.abstract}
                 </p>
@@ -68,7 +71,7 @@ export function PaperDetailPage() {
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
                   <div>
                     <h2 className="font-display text-2xl font-normal tracking-tight">
-                      Full paper
+                      {t("Full paper", "Paper lengkap")}
                     </h2>
                     {paper.license && (
                       <a
@@ -77,7 +80,7 @@ export function PaperDetailPage() {
                         rel="noopener noreferrer"
                         className="mt-2 block text-sm text-muted-foreground hover:underline"
                       >
-                        Shared under CC {paper.license.toUpperCase()} 4.0
+                        {t("Shared under", "Dibagikan dengan lisensi")} CC {paper.license.toUpperCase()} 4.0
                       </a>
                     )}
                   </div>

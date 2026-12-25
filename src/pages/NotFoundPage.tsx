@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { Astronaut3D } from "../components/Astronaut3D";
 import { Button } from "../components/Button";
+import { useLang } from "../lib/i18n";
 
 export function NotFoundPage() {
+  const { t } = useLang();
   const navigate = useNavigate();
 
   return (
@@ -22,15 +24,15 @@ export function NotFoundPage() {
         <span>4</span>
       </div>
       <h1 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-balance sm:text-5xl">
-        Lost in space
+        {t("Lost in space", "Tersesat di luar angkasa")}
       </h1>
       <p className="mt-4 max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">
-        This page drifted away or never existed. Let's get you back on course.
+        {t("This page drifted away or never existed. Let's get you back on course.", "Halaman ini hanyut atau memang tidak pernah ada. Ayo kembali ke jalur.")}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button onClick={() => navigate("/")}>Back to Home</Button>
+        <Button onClick={() => navigate("/")}>{t("Back to Home", "Kembali ke Beranda")}</Button>
         <Button onClick={() => navigate("/#project")} variant="outline">
-          View My Work
+          {t("View My Work", "Lihat Karya Saya")}
         </Button>
       </div>
     </div>

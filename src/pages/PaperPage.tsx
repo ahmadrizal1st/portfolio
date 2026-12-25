@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calendar } from "../components/icons";
 import { PaperSticker } from "../components/PaperSticker";
 import { SectionHeading } from "../components/SectionHeading";
-import { papers } from "../lib/data";
 import { PaperAuthors } from "../components/PaperAuthors";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function PaperPage() {
+  const { t } = useLang();
+  const { papers } = useData();
   return (
     <section
       id="paper"
@@ -15,8 +18,8 @@ export function PaperPage() {
       <div className="container mx-auto px-4">
         <SectionHeading
           sticker="telescope"
-          title="Research"
-          description="Papers published in journals and presented at conferences."
+          title={t("Research", "Penelitian")}
+          description={t("Papers published in journals and presented at conferences.", "Paper yang terbit di jurnal dan dipresentasikan di konferensi.")}
         />
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -55,7 +58,7 @@ export function PaperPage() {
                   <Calendar size={16} />
                   {paper.date}
                   {paper.pdf && (
-                    <span className="ml-auto text-foreground">Read preview</span>
+                    <span className="ml-auto text-foreground">{t("Read preview", "Baca pratinjau")}</span>
                   )}
                 </p>
               </Link>

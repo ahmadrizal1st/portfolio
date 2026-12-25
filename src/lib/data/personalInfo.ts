@@ -3,7 +3,7 @@ import { PersonalInfo } from "../types";
 export const personalInfo: PersonalInfo = {
   name: "Ahmad Rizal",
   title: "Software Engineer",
-  bio: "Software Engineer focused on building production-grade web applications and scalable backend systems. Experienced in REST API integration, multi-database environments, and delivering impactful enterprise solutions.",
+  bio: "Software Engineer and Informatics student building web applications with Laravel.",
   email: "ahmadrizal1st@gmail.com",
   phone: "0813-9101-5799",
   location: "Yogyakarta, Indonesia",

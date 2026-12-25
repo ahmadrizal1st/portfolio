@@ -3,10 +3,23 @@ import { useState } from "react";
 import { ArrowRight } from "../components/icons";
 import { Trajectory } from "../components/Trajectory";
 import { SectionHeading } from "../components/SectionHeading";
-import { experiences } from "../lib/data";
 import { Link } from "react-router-dom";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
+
+const filterLabels: Record<string, [string, string]> = {
+  all: ["All", "Semua"],
+  "full-time": ["Full time", "Penuh waktu"],
+  "part-time": ["Part time", "Paruh waktu"],
+  intern: ["Intern", "Magang"],
+  organization: ["Organization", "Organisasi"],
+  volunteer: ["Volunteer", "Relawan"],
+  freelance: ["Freelance", "Freelance"],
+};
 
 export function ExperiencePage() {
+  const { t } = useLang();
+  const { experiences } = useData();
   const [filter, setFilter] = useState<
     | "all"
     | "full-time"
@@ -30,8 +43,8 @@ export function ExperiencePage() {
       <div className="container mx-auto px-4">
         <SectionHeading
           sticker="rocket"
-          title="The journey so far"
-          description="Companies I have worked with, courses I have taught, and organizations I have helped run."
+          title={t("The journey so far", "Perjalanan sejauh ini")}
+          description={t("Companies I have worked with, courses I have taught, and organizations I have helped run.", "Perusahaan tempat saya bekerja, mata kuliah yang saya ajar, dan organisasi yang saya bantu jalankan.")}
         />
 
         {/* Filter Buttons */}
@@ -62,14 +75,14 @@ export function ExperiencePage() {
                   : "bg-card text-card-foreground hover:bg-accent"
               }`}
             >
-              {type.charAt(0).toUpperCase() + type.slice(1).replace("-", " ")}
+              {t(...filterLabels[type])}
             </button>
           ))}
         </motion.div>
 
         {filteredExperiences.length === 0 ? (
           <p className="border-y border-border py-10 text-center text-sm text-muted-foreground">
-            There are no experiences matching the selected filter.
+            {t("There are no experiences matching the selected filter.", "Tidak ada pengalaman yang cocok dengan filter ini.")}
           </p>
         ) : (
           <Trajectory>

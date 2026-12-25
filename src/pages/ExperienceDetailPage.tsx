@@ -1,9 +1,12 @@
 import { motion } from "motion/react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar, MapPin } from "../components/icons";
-import { experiences } from "../lib/data";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function ExperienceDetailPage() {
+  const { t } = useLang();
+  const { experiences } = useData();
   const { id } = useParams<{ id: string }>();
   const exp = experiences.find((e) => e.id === id);
 
@@ -15,11 +18,11 @@ export function ExperienceDetailPage() {
           className="inline-flex items-center gap-2 mb-8 hover:underline"
         >
           <ArrowLeft size={20} />
-          Back to Experience
+          {t("Back to Experience", "Kembali ke Pengalaman")}
         </Link>
 
         {!exp ? (
-          <h1 className="text-2xl font-normal">Experience Not Found</h1>
+          <h1 className="text-2xl font-normal">{t("Experience Not Found", "Pengalaman tidak ditemukan")}</h1>
         ) : (
           <motion.article
             initial={{ opacity: 0, y: 20 }}
@@ -57,13 +60,13 @@ export function ExperienceDetailPage() {
               <p className="text-sm text-muted-foreground whitespace-pre-wrap break-words mb-8">
                 {exp.description}
               </p>
-              <h2 className="text-lg font-normal mb-4">Key Achievements</h2>
+              <h2 className="text-lg font-normal mb-4">{t("Key Achievements", "Pencapaian Utama")}</h2>
               <ul className="list-disc pl-5 space-y-2 text-muted-foreground mb-8">
                 {exp.achievements.map((achievement) => (
                   <li key={achievement}>{achievement}</li>
                 ))}
               </ul>
-              <h2 className="text-lg font-normal mb-4">Skills</h2>
+              <h2 className="text-lg font-normal mb-4">{t("Skills", "Keahlian")}</h2>
               <div className="flex flex-wrap gap-2">
                 {exp.skills.map((skill) => (
                   <span

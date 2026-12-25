@@ -18,6 +18,7 @@ import { BottomNav } from "../components/BottomNav";
 import { PaperDefs } from "../components/PaperSticker";
 import { Starfield } from "../components/Starfield";
 import { Footer } from "../components/Footer";
+import { LangProvider } from "../lib/i18n";
 
 function AppContent() {
   return (
@@ -57,9 +58,11 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-      <MotionConfig reducedMotion="user">
-        <RouterProvider router={router} />
-      </MotionConfig>
+      <LangProvider>
+        <MotionConfig reducedMotion="user">
+          <RouterProvider router={router} />
+        </MotionConfig>
+      </LangProvider>
     </ThemeProvider>
   );
 }

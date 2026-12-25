@@ -2,10 +2,13 @@ import { motion } from "motion/react";
 import { Code, ArrowRight } from "../components/icons";
 import { ProjectImage } from "../components/ProjectImage";
 import { SectionHeading } from "../components/SectionHeading";
-import { projects } from "../lib/data";
 import { Link } from "react-router-dom";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function ProjectPage() {
+  const { t } = useLang();
+  const { projects } = useData();
   const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
 
@@ -17,8 +20,8 @@ export function ProjectPage() {
       <div className="container mx-auto px-4">
         <SectionHeading
           sticker="planet"
-          title="Things I built"
-          description="Real applications, from AI-powered finance to campus organizations. Open one to see how it works."
+          title={t("Things I built", "Yang saya bangun")}
+          description={t("Real applications, from AI-powered finance to campus organizations. Open one to see how it works.", "Aplikasi nyata, dari keuangan berbasis AI sampai organisasi kampus. Buka salah satu untuk melihat cara kerjanya.")}
         />
 
         {/* each card sticks and the next one slides over it */}
@@ -34,7 +37,7 @@ export function ProjectPage() {
               <div className="overflow-hidden md:col-span-3">
                 <ProjectImage
                   project={project}
-                  alt={`Screenshot of ${project.title}`}
+                  alt={`${t("Screenshot of", "Tangkapan layar")} ${project.title}`}
                   className="aspect-[16/9] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
@@ -52,7 +55,7 @@ export function ProjectPage() {
                   {project.technologies.join(", ")}
                 </p>
                 <span className="mt-auto flex items-center gap-2 pt-6 group-hover:underline">
-                  See the project
+                  {t("See the project", "Lihat proyek")}
                   <ArrowRight
                     size={18}
                     className="transition-transform group-hover:translate-x-1"
@@ -67,7 +70,7 @@ export function ProjectPage() {
         {otherProjects.length > 0 && (
           <div>
             <h3 className="mb-6 text-2xl font-normal">
-              More projects
+              {t("More projects", "Proyek lainnya")}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {otherProjects.map((project, index) => (
@@ -130,7 +133,7 @@ export function ProjectPage() {
                       ))}
                       {project.technologies.length > 3 && (
                         <span className="text-xs px-2 py-1 text-muted-foreground">
-                          +{project.technologies.length - 3} more
+                          +{project.technologies.length - 3} {t("more", "lagi")}
                         </span>
                       )}
                     </div>

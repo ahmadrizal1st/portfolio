@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "../lib/i18n";
 
 /** Draws every page of a PDF; phones often can't show one in an iframe. */
 export function PdfPages({ url, title }: { url: string; title: string }) {
+  const { t } = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
@@ -65,8 +67,8 @@ export function PdfPages({ url, title }: { url: string; title: string }) {
           className="aspect-[1/1.3] rounded-lg border border-border bg-card px-6 pt-24 text-center text-muted-foreground"
         >
           {status === "loading"
-            ? "Loading preview..."
-            : "The preview could not be loaded. Use the buttons above to open or download the PDF."}
+            ? t("Loading preview...", "Memuat pratinjau...")
+            : t("The preview could not be loaded. Use the buttons above to open or download the PDF.", "Pratinjau gagal dimuat. Gunakan tombol di atas untuk membuka atau mengunduh PDF.")}
         </p>
       )}
       <div ref={ref} className="space-y-6" />

@@ -12,15 +12,16 @@ import { ContactPage } from "./ContactPage";
 import { ExperiencePage } from "./ExperiencePage";
 import { PaperPage } from "./PaperPage";
 import { ProjectPage } from "./ProjectPage";
-
-const facts = [
-  { value: 3, label: "tech companies worked with" },
-  { value: projects.length, label: "applications built" },
-  { value: papers.length, label: "research papers" },
-  { value: 7, label: "programming courses taught" },
-];
+import { useLang } from "../lib/i18n";
 
 export function HomePage() {
+  const { t } = useLang();
+  const facts = [
+    { value: 3, label: t("tech companies worked with", "perusahaan teknologi") },
+    { value: projects.length, label: t("applications built", "aplikasi dibuat") },
+    { value: papers.length, label: t("research papers", "publikasi ilmiah") },
+    { value: 7, label: t("programming courses taught", "mata kuliah pemrograman diajar") },
+  ];
   const navigate = useNavigate();
 
   return (
@@ -73,18 +74,17 @@ export function HomePage() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="mt-10 max-w-5xl font-display text-[clamp(1.75rem,4.6vw,3.75rem)] font-normal leading-[1.12] tracking-tight text-balance"
           >
-            I help build software for hospitals, libraries, and schools.
+            {t("I help build software for hospitals, libraries, and schools.", "Saya ikut membangun perangkat lunak untuk rumah sakit, perpustakaan, dan sekolah.")}
           </motion.h1>
 
           <div className="mt-6 mb-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <p className="max-w-lg text-lg leading-relaxed text-pretty text-muted-foreground">
-              I'm Ahmad Rizal, a software engineer in Yogyakarta. I turn daily
-              paperwork into web applications that are fast and easy to use.
+              {t("I'm Ahmad Rizal, a software engineer in Yogyakarta. I turn daily paperwork into web applications that are fast and easy to use.", "Saya Ahmad Rizal, software engineer di Yogyakarta. Saya mengubah urusan administrasi harian menjadi aplikasi web yang cepat dan mudah dipakai.")}
             </p>
             <div className="flex flex-shrink-0 flex-wrap gap-3">
-              <Button onClick={() => navigate("/#project")}>View My Work</Button>
+              <Button onClick={() => navigate("/#project")}>{t("View My Work", "Lihat Karya Saya")}</Button>
               <Button onClick={() => navigate("/#contact")} variant="outline">
-                Get In Touch
+                {t("Get In Touch", "Hubungi Saya")}
               </Button>
             </div>
           </div>
@@ -148,10 +148,10 @@ export function HomePage() {
             viewport={{ once: true }}
           >
             <h2 className="font-display text-3xl sm:text-5xl font-normal leading-tight tracking-tight text-balance mb-6">
-              Open for Software Engineer Opportunities
+              {t("Open for Software Engineer Opportunities", "Terbuka untuk Peluang Software Engineer")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Currently seeking full-time roles at innovative tech companies. I'm always open to discussing new opportunities and creative ideas.
+              {t("Currently seeking full-time roles at innovative tech companies. I'm always open to discussing new opportunities and creative ideas.", "Sedang mencari posisi full-time di perusahaan teknologi yang inovatif. Saya selalu terbuka membahas peluang dan ide baru.")}
             </p>
           </motion.div>
         </div>

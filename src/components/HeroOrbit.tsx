@@ -6,8 +6,10 @@ import {
 } from "motion/react";
 import { GrainFrame } from "./GrainFrame";
 import { Orbits } from "./Orbits";
+import { useLang } from "../lib/i18n";
 
 export function HeroOrbit() {
+  const { t } = useLang();
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   // scrolling flies the viewer through the orbits
@@ -24,7 +26,7 @@ export function HeroOrbit() {
       </motion.div>
       <motion.img
         src="/images/avatar/avatar.gif"
-        alt="Illustrated portrait of Ahmad Rizal"
+        alt={t("Illustrated portrait of Ahmad Rizal", "Ilustrasi potret Ahmad Rizal")}
         style={{ scale: avatar }}
         className="intro-avatar relative aspect-square h-3/5"
       />

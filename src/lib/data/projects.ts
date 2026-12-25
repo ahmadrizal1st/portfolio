@@ -94,6 +94,8 @@ Built on a React + Vite frontend with TypeScript, a Laravel PHP backend serving 
       "react",
       "typescript",
       "vite",
+      "tabler",
+      "tanstack query",
       "laravel",
       "php",
       "postgresql",
@@ -112,7 +114,7 @@ Built on a React + Vite frontend with TypeScript, a Laravel PHP backend serving 
     title: "HUMANIKA Organization Management",
     description:
       "Built a full-stack organization platform handling member registrations with Next.js & MongoDB  solving manual administrative workflows.",
-    longDescription: `HUMANIKA is the official digital platform for the Informatics Student Association at Universitas AKPRIND Indonesia, built to replace a fragmented, manual administrative workflow with a unified, modern web application.
+    longDescription: `HUMANIKA is the official digital platform for the Informatics Student Association at Universitas AKPRIND Indonesia, built to replace a fragmented, manual administrative workflow with a unified, modern web application. It is actively used by 50+ members.
 
 **Problem Solved**
 Before this platform, member registrations were handled via paper forms and scattered spreadsheets, leading to data inconsistencies, lost records, and slow onboarding. The website centralizes all organizational activities into a single, accessible source of truth.
@@ -171,7 +173,7 @@ Built natively in Kotlin following the MVVM architecture pattern with Android Je
     title: "Kilonin",
     description:
       "A mobile app design for selling household waste to nearby collectors. Finalist in the UX Design competition at ITCC 2026, Universitas Udayana.",
-    longDescription: `Kilonin is a mobile app design that connects people who have recyclable waste with the collectors and waste banks that buy it. The design was a finalist in the UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held by Universitas Udayana.
+    longDescription: `Kilonin is a mobile app design that connects people who have recyclable waste with the collectors and waste banks that buy it. I led a team of 3 designing it in Figma with Design Thinking, from wireframes to a high-fidelity prototype. The design was a finalist in the UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held by Universitas Udayana.
 
 **The Problem**
 People who want to sell their waste often do not know the fair price or who will pick it up, and collectors spend time finding them. Kilonin puts prices, schedules, and payments in one app.

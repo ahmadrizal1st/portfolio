@@ -1,9 +1,7 @@
 import { motion } from "motion/react";
 import { Award, ExternalLink, Calendar } from "../components/icons";
 import { SectionHeading } from "../components/SectionHeading";
-import { certifications } from "../lib/data";
 import { useState } from "react";
-import { Certification } from "../lib/types";
 import {
   Dialog,
   DialogContent,
@@ -11,9 +9,14 @@ import {
   DialogTitle,
   DialogDescription,
 } from "../app/components/ui/dialog";
+import { useLang } from "../lib/i18n";
+import { useData } from "../lib/useData";
 
 export function CertificationPage() {
-  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+  const { t } = useLang();
+  const { certifications } = useData();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selectedCert = certifications.find((c) => c.id === selectedId) ?? null;
 
   return (
     <section
@@ -23,8 +26,8 @@ export function CertificationPage() {
       <div className="container mx-auto px-4">
         <SectionHeading
           sticker="medal"
-          title="Recognition"
-          description="Awards, conference participation, and grants."
+          title={t("Recognition", "Penghargaan")}
+          description={t("Awards, conference participation, and grants.", "Prestasi, partisipasi konferensi, dan hibah.")}
         />
 
         {/* Certifications Grid */}
@@ -37,7 +40,7 @@ export function CertificationPage() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               className="border border-border p-5 bg-card hover:border-ring transition-all flex flex-col cursor-pointer rounded-lg"
-              onClick={() => setSelectedCert(cert)}
+              onClick={() => setSelectedId(cert.id)}
             >
               {/* Content */}
               <h3
@@ -62,7 +65,7 @@ export function CertificationPage() {
               {cert.imageUrl ? (
                 <img
                   src={cert.imageUrl}
-                  alt={`${cert.name} certificate`}
+                  alt={`${t("Certificate", "Sertifikat")}: ${cert.name}`}
                   loading="lazy"
                   className="w-full aspect-[4/3] object-contain bg-muted border border-border mb-4 rounded-md"
                 />
@@ -78,14 +81,14 @@ export function CertificationPage() {
                 </p>
               ) : (
                 <p className="text-muted-foreground mb-4 flex-grow">
-                  No description available.
+                  {t("No description available.", "Belum ada deskripsi.")}
                 </p>
               )}
 
               {/* Credential Info */}
               {cert.credentialId && (
                 <p className="text-sm text-muted-foreground mb-2">
-                  <span className="font-medium">Credential ID:</span>{" "}
+                  <span className="font-medium">{t("Credential ID:", "ID Kredensial:")}</span>{" "}
                   {cert.credentialId}
                 </p>
               )}
@@ -114,7 +117,7 @@ export function CertificationPage() {
                   onClick={(e) => e.stopPropagation()}
                 >
                   <ExternalLink size={16} />
-                  Verify Credential
+                  {t("Verify Credential", "Verifikasi Kredensial")}
                 </a>
               )}
             </motion.div>
@@ -123,7 +126,7 @@ export function CertificationPage() {
 
         <Dialog
           open={!!selectedCert}
-          onOpenChange={(open) => !open && setSelectedCert(null)}
+          onOpenChange={(open) => !open && setSelectedId(null)}
         >
           <DialogContent className="z-[102] flex max-h-[calc(100dvh-2rem)] flex-col sm:max-w-3xl [&>button]:p-3 [&>button>svg]:size-6">
             {selectedCert && (
@@ -138,7 +141,7 @@ export function CertificationPage() {
                   {selectedCert.imageUrl && (
                     <img
                       src={selectedCert.imageUrl}
-                      alt={`${selectedCert.name} certificate`}
+                      alt={`${t("Certificate", "Sertifikat")}: ${selectedCert.name}`}
                       className="mx-auto max-h-[65dvh] max-w-full border border-border mb-4 rounded-md"
                     />
                   )}
@@ -159,7 +162,7 @@ export function CertificationPage() {
                   </div>
                   {selectedCert.credentialId && (
                     <p className="text-sm text-muted-foreground mb-2">
-                      <span className="font-medium">Credential ID:</span>{" "}
+                      <span className="font-medium">{t("Credential ID:", "ID Kredensial:")}</span>{" "}
                       {selectedCert.credentialId}
                     </p>
                   )}
@@ -171,7 +174,7 @@ export function CertificationPage() {
                       className="inline-flex items-center gap-2 text-sm hover:underline"
                     >
                       <ExternalLink size={16} />
-                      Verify Credential
+                      {t("Verify Credential", "Verifikasi Kredensial")}
                     </a>
                   )}
                 </div>
