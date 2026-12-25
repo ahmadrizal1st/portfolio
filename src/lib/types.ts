@@ -44,6 +44,7 @@ export interface Project {
   imageUrl?: string;
   demoUrl?: string;
   githubUrl?: string;
+  figmaUrl?: string;
   featured: boolean;
   year: string;
   order: number;

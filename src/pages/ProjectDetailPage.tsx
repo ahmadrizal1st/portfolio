@@ -106,7 +106,7 @@ export function ProjectDetailPage() {
                 <img
                   src={project.imageUrl}
                   alt={project.title}
-                  className="w-full aspect-[16/9] object-cover border border-border rounded-md"
+                  className="w-full h-auto border border-border rounded-md"
                   style={{ viewTransitionName: "project-image" }}
                 />
               ) : (
@@ -184,7 +184,18 @@ export function ProjectDetailPage() {
                     <span>View Code</span>
                   </a>
                 )}
-                {!project.demoUrl && !project.githubUrl && (
+                {project.figmaUrl && (
+                  <a
+                    href={project.figmaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 p-3 border border-border hover:bg-accent hover:text-accent-foreground transition-colors rounded-md"
+                  >
+                    <ExternalLink size={20} />
+                    <span>View in Figma</span>
+                  </a>
+                )}
+                {!project.demoUrl && !project.githubUrl && !project.figmaUrl && (
                   <p className="text-muted-foreground text-sm">
                     Links not available for this project
                   </p>

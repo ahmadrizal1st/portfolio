@@ -166,6 +166,34 @@ Built natively in Kotlin following the MVVM architecture pattern with Android Je
     githubUrl: "https://github.com/ahmadrizal1st/keeper-app",
   },
   {
+    id: "a006c649-33c9-4180-86d3-52deb8a0abac",
+    featured: true,
+    title: "Kilonin",
+    description:
+      "A mobile app design for selling household waste to nearby collectors. Finalist in the UX Design competition at ITCC 2026, Universitas Udayana.",
+    longDescription: `Kilonin is a mobile app design that connects people who have recyclable waste with the collectors and waste banks that buy it. The design was a finalist in the UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held by Universitas Udayana.
+
+**The Problem**
+People who want to sell their waste often do not know the fair price or who will pick it up, and collectors spend time finding them. Kilonin puts prices, schedules, and payments in one app.
+
+**Key Screens**
+- **Search and Prices**: Browse collectors with their ratings, discounts, and price per kilogram for each type of waste.
+- **Pickup**: A map for the collector and a step-by-step status for the seller, from the schedule to the payment.
+- **Weighing**: The collector enters the weight of each item and the total is calculated before both sides finish the transaction.
+- **Wallet and Rewards**: A balance for bills and e-wallet transfers, plus daily rewards, vouchers, and weekly challenges.
+- **Collector Side**: Separate screens for activity, income, catalog, and achievements.
+
+**Design Style**
+Pixel-art icons and illustrations, a bright green base, and thick outlines give the app a playful, game-like look. The interface is in Indonesian.`,
+    technologies: ["figma", "ux design", "ui design"],
+    category: "UX Design",
+    year: "2026",
+    order: 5,
+    imageUrl: "/images/projects/kilonin-uxdesign.webp",
+    figmaUrl:
+      "https://www.figma.com/design/2SNrRTksyoX0c5YHzMxvGf/KILONIN?node-id=2-23",
+  },
+  {
     id: "a7bbeaa2-1c20-4649-a9a9-c58cfcd79f08",
     featured: false,
     title: "Cadira Rental",
@@ -190,7 +218,7 @@ Built with Java Swing and JavaFX components, the interface uses a tabbed navigat
     technologies: ["mysql", "mvc", "javafx", "swing"],
     category: "Desktop Application",
     year: "2025",
-    order: 5,
+    order: 6,
     imageUrl: "/images/projects/cardira-rental.png",
     githubUrl: "https://github.com/ahmadrizal1st/cadira-rental",
   },
@@ -219,7 +247,7 @@ Developed with a custom WordPress child theme for design flexibility while maint
     technologies: ["wordpress", "cms", "php"],
     category: "Website Application",
     year: "2024",
-    order: 6,
+    order: 7,
     imageUrl: "/images/projects/cengkrem.jpeg",
     githubUrl: "https://cengkrem.id",
   },
@@ -245,7 +273,7 @@ Built with PHP following the MVC architectural pattern for clean separation of c
     technologies: ["mysql", "mvc", "php", "javascript"],
     category: "Website Application",
     year: "2025",
-    order: 7,
+    order: 8,
     imageUrl: "/images/projects/wijaya-kusuma-craft.jpeg",
     githubUrl: "https://github.com/ahmadrizal1st/wkc-finance-dashboard",
   },
@@ -274,7 +302,7 @@ PostgreSQL persists all link metadata and analytics events. Redis caches active 
     technologies: ["react", "typescript", "vite", "go", "redis", "postgres"],
     category: "Website Application",
     year: "2025",
-    order: 8,
+    order: 9,
     imageUrl: "/images/projects/trimurl.png",
     githubUrl: "https://github.com/ahmadrizal1st/trimurl",
   },
@@ -301,7 +329,7 @@ Built on Laravel (PHP) following repository and service patterns for clean busin
     technologies: ["laravel", "mysql", "filament", "docker"],
     category: "Website Application",
     year: "2025",
-    order: 9,
+    order: 10,
     imageUrl: "/images/projects/aquafin.png",
     githubUrl: "https://github.com/ahmadrizal1st/aquafin",
   },
@@ -330,7 +358,7 @@ Ideal for developers building and testing n8n automation workflows that integrat
     technologies: ["n8n", "docker", "ngrok"],
     category: "Website Application",
     year: "2025",
-    order: 10,
+    order: 11,
     imageUrl: "/images/projects/tun8n.png",
     githubUrl: "https://github.com/ahmadrizal1st/tun8n",
   },
@@ -359,7 +387,7 @@ Structured following idiomatic Go conventions clean package organization, interf
     technologies: ["golang", "postgres", "redis"],
     category: "API",
     year: "2025",
-    order: 11,
+    order: 12,
     imageUrl: "/images/projects/url-shortener.png",
     githubUrl: "https://github.com/ahmadrizal1st/url-shortener",
   },
@@ -400,7 +428,7 @@ Astro v5 + React v19 + TypeScript on the frontend, Supabase (PostgreSQL + Auth) 
     ],
     category: "Website Application",
     year: "2026",
-    order: 12,
+    order: 13,
     imageUrl: "/images/projects/nitisaka.png",
     demoUrl: "https://nitisakastudio.com",
   },
