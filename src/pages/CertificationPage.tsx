@@ -64,7 +64,7 @@ export function CertificationPage() {
                   src={cert.imageUrl}
                   alt={`${cert.name} certificate`}
                   loading="lazy"
-                  className="w-full aspect-[4/3] object-cover border border-border mb-4 rounded-md"
+                  className="w-full aspect-[4/3] object-contain bg-muted border border-border mb-4 rounded-md"
                 />
               ) : (
                 <div className="w-full aspect-[4/3] bg-muted border border-border mb-4 flex items-center justify-center rounded-md">
@@ -121,88 +121,60 @@ export function CertificationPage() {
           ))}
         </div>
 
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-10 p-5 border border-border bg-muted rounded-lg"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
-            <div>
-              <div className="text-3xl font-normal mb-2">
-                {certifications.length}
-              </div>
-              <div className="text-muted-foreground">Total Certifications</div>
-            </div>
-            <div>
-              <div className="text-3xl font-normal mb-2">
-                {new Set(certifications.flatMap((c) => c.skills)).size}
-              </div>
-              <div className="text-muted-foreground">Verified Skills</div>
-            </div>
-            <div>
-              <div className="text-3xl font-normal mb-2">
-                {new Set(certifications.map((c) => c.issuer)).size}
-              </div>
-              <div className="text-muted-foreground">Issuing Organizations</div>
-            </div>
-          </div>
-        </motion.div>
-
         <Dialog
           open={!!selectedCert}
           onOpenChange={(open) => !open && setSelectedCert(null)}
-          modal={false}
         >
-          <DialogContent className="max-w-2xl z-[102] [&>button]:p-3 [&>button>svg]:size-6">
+          <DialogContent className="z-[102] flex max-h-[calc(100dvh-2rem)] flex-col sm:max-w-3xl [&>button]:p-3 [&>button>svg]:size-6">
             {selectedCert && (
               <>
-                <DialogHeader>
+                <DialogHeader className="px-10 sm:pl-0">
                   <DialogTitle>{selectedCert.name}</DialogTitle>
                   <DialogDescription>
                     {selectedCert.issuer} - {selectedCert.date}
                   </DialogDescription>
                 </DialogHeader>
-                {selectedCert.imageUrl && (
-                  <img
-                    src={selectedCert.imageUrl}
-                    alt={`${selectedCert.name} certificate`}
-                    className="w-full aspect-[4/3] object-cover border border-border mb-4 rounded-md"
-                  />
-                )}
-                <p className="text-muted-foreground mb-4">
-                  {selectedCert.description}
-                </p>
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-2">
-                    {selectedCert.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2 py-1 text-xs rounded bg-muted text-foreground font-mono"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                {selectedCert.credentialId && (
-                  <p className="text-sm text-muted-foreground mb-2">
-                    <span className="font-medium">Credential ID:</span>{" "}
-                    {selectedCert.credentialId}
+                <div className="min-h-0 overflow-y-auto">
+                  {selectedCert.imageUrl && (
+                    <img
+                      src={selectedCert.imageUrl}
+                      alt={`${selectedCert.name} certificate`}
+                      className="mx-auto max-h-[65dvh] max-w-full border border-border mb-4 rounded-md"
+                    />
+                  )}
+                  <p className="text-muted-foreground mb-4">
+                    {selectedCert.description}
                   </p>
-                )}
-                {selectedCert.credentialUrl && (
-                  <a
-                    href={selectedCert.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm hover:underline"
-                  >
-                    <ExternalLink size={16} />
-                    Verify Credential
-                  </a>
-                )}
+                  <div className="mb-4">
+                    <div className="flex flex-wrap gap-2">
+                      {selectedCert.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2 py-1 text-xs rounded bg-muted text-foreground font-mono"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  {selectedCert.credentialId && (
+                    <p className="text-sm text-muted-foreground mb-2">
+                      <span className="font-medium">Credential ID:</span>{" "}
+                      {selectedCert.credentialId}
+                    </p>
+                  )}
+                  {selectedCert.credentialUrl && (
+                    <a
+                      href={selectedCert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm hover:underline"
+                    >
+                      <ExternalLink size={16} />
+                      Verify Credential
+                    </a>
+                  )}
+                </div>
               </>
             )}
           </DialogContent>

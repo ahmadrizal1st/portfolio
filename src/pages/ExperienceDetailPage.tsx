@@ -49,7 +49,7 @@ export function ExperienceDetailPage() {
               <img
                 src={exp.imageUrl}
                 alt={`${exp.position} at ${exp.company}`}
-                className="w-full aspect-[16/9] object-cover border border-border mb-8 rounded-md"
+                className="w-full h-auto border border-border mb-8 rounded-md"
               />
             )}
 
