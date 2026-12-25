@@ -92,7 +92,7 @@ export function ProjectDetailPage() {
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid gap-5">
+        <div className="grid items-start gap-5 lg:grid-cols-3">
           {/* Main Description */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
