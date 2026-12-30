@@ -155,6 +155,63 @@ Built with Flutter, Riverpod, and Drift, with Kotlin for Android features such a
     imageUrl: "/images/projects/capiko.webp",
   },
   {
+    id: "999db92a-4365-4bee-a5a8-2cc112dabe64",
+    slug: "bertunas-smart-greenhouse",
+    featured: true,
+    inDevelopment: true,
+    title: "Bertunas Smart Greenhouse",
+    description:
+      "An ESP32 smart greenhouse with a live web dashboard: sensors, automatic climate and pH control, and settings that change with the crop.",
+    longDescription: `Bertunas is a smart greenhouse built by a team of three. An ESP32 reads the air, soil, and water, controls the equipment, and sends its data to a web dashboard. I built the dashboard, the data bridge, and the MQTT and Firestore setup. My teammates built the circuit and the firmware. The hardware currently runs as a simulation in Wokwi, not yet as a physical device.
+
+**The Problem**
+Many greenhouse controllers have their limits written into the firmware, so they only suit one crop. Here the operator picks orange, melon, or strawberry on the dashboard, and the limits are sent to the ESP32 without uploading new firmware.
+
+**Hardware**
+- **Controller**: ESP32 DevKitC v4 using 18 pins, with every analog sensor on ADC1 because ADC2 conflicts with Wi-Fi.
+- **Air and Light**: DHT22 for temperature and humidity, and an LDR for light.
+- **Soil and Water**: DS18B20 for root temperature and HC-SR04 for the tank level. Potentiometers stand in for the pH, soil moisture, and EC probes.
+- **Actuators**: A servo for the roof vent and five relays for the fan, grow light, irrigation pump, and pH up and down pumps.
+- **Local Display**: A 20x4 I2C LCD, a push button, and a buzzer for alarms.
+
+![ESP32 circuit in Wokwi with the sensors, LCD, servo, buzzer, and five relays](/images/projects/bertunas-wokwi.webp)
+
+**Firmware**
+Written in C++ with Arduino. The vent opens in proportion to the temperature, while the fan, light, and pump use hysteresis so the relays do not flicker. pH is corrected in short doses with a mixing pause, then locked with an alarm if it stays out of range. Pumps stop when the tank is low.
+
+**Architecture**
+The ESP32 and the dashboard talk through an MQTT broker with three topics: telemetry, config, and command. A Node.js bridge saves telemetry every 15 seconds, plus alarms, to Firestore. The dashboard shows live data from MQTT and loads recent history from Firestore.
+
+![Architecture: ESP32, HiveMQ broker, React dashboard, Node.js bridge, and Firestore](/images/projects/bertunas-architecture.webp)
+
+**Web Dashboard**
+- **3D Greenhouse**: A Three.js scene where sensors and equipment follow the live data.
+- **Charts**: Temperature, humidity, light, pH, and soil moisture against the limits of the active crop.
+- **Remote Control**: Automatic and manual modes, equipment switches, vent angle, and pH lock reset.
+- **Warnings**: Low tank, pH alarm, root stress, and data that stops arriving.
+
+![Full dashboard with the 3D greenhouse, controls, and sensor charts](/images/projects/bertunas-dashboard.webp)
+
+**Status**
+Telemetry from the simulated ESP32 has reached both the dashboard and Firestore in testing. The MQTT part of the firmware is still being finished. It uses public test brokers, so a physical version will need a private broker with login first.`,
+    technologies: [
+      "esp32",
+      "c++",
+      "arduino",
+      "wokwi",
+      "mqtt",
+      "react",
+      "three.js",
+      "recharts",
+      "node.js",
+      "firestore",
+    ],
+    category: "IoT",
+    year: "2026",
+    order: 4,
+    imageUrl: "/images/projects/bertunas-smart-greenhouse.webp",
+  },
+  {
     id: "46e9abbb-1408-4839-b7c8-fc17cd0deb47",
     slug: "mora",
     featured: true,
@@ -191,7 +248,7 @@ Built on a React + Vite frontend with TypeScript, a Laravel PHP backend serving 
     ],
     category: "Website Application",
     year: "2026",
-    order: 4,
+    order: 5,
     imageUrl: "/images/projects/mora.png",
     githubUrl: "https://github.com/ahmadrizal1st/mora",
   },
@@ -218,7 +275,7 @@ Built natively in Kotlin following the MVVM architecture pattern with Android Je
     technologies: ["kotlin", "firebase", "room", "sqlite"],
     category: "Mobile Application",
     year: "2025",
-    order: 5,
+    order: 6,
     imageUrl: "/images/projects/keeper-app.png",
     githubUrl: "https://github.com/ahmadrizal1st/keeper-app",
   },
@@ -246,7 +303,7 @@ Pixel-art icons and illustrations, a bright green base, and thick outlines give 
     technologies: ["figma", "ux design", "ui design"],
     category: "UX Design",
     year: "2026",
-    order: 6,
+    order: 7,
     imageUrl: "/images/projects/kilonin-uxdesign.webp",
     figmaUrl:
       "https://www.figma.com/design/2SNrRTksyoX0c5YHzMxvGf/KILONIN?node-id=2-23",
@@ -279,7 +336,7 @@ All Niagan apps share the same components and layout. Each has its own color, ic
     ],
     category: "UX Design",
     year: "2026",
-    order: 7,
+    order: 8,
     imageUrl: "/images/projects/niagan-pos.webp",
   },
   {
@@ -312,7 +369,7 @@ A boarding house collects rent every month, while a guest house sells nights. Th
     ],
     category: "UX Design",
     year: "2026",
-    order: 8,
+    order: 9,
     imageUrl: "/images/projects/niagan-sewa-kos.webp",
   },
   {
@@ -343,7 +400,7 @@ On mobile, the class in progress comes first with one button to fill in attendan
     ],
     category: "UX Design",
     year: "2026",
-    order: 9,
+    order: 10,
     imageUrl: "/images/projects/niagan-kelas.webp",
   },
   {
@@ -376,7 +433,7 @@ The application is built with Next.js (App Router) for server-side rendering and
     ],
     category: "Website Application",
     year: "2025",
-    order: 10,
+    order: 11,
     imageUrl: "/images/projects/humanika.png",
     githubUrl: "https://github.com/ahmadrizal1st/website-humanika",
   },
@@ -406,7 +463,7 @@ Built with Java Swing and JavaFX components, the interface uses a tabbed navigat
     technologies: ["mysql", "mvc", "javafx", "swing"],
     category: "Desktop Application",
     year: "2025",
-    order: 11,
+    order: 12,
     imageUrl: "/images/projects/cardira-rental.png",
     githubUrl: "https://github.com/ahmadrizal1st/cadira-rental",
   },
@@ -436,7 +493,7 @@ Developed with a custom WordPress child theme for design flexibility while maint
     technologies: ["wordpress", "cms", "php"],
     category: "Website Application",
     year: "2024",
-    order: 12,
+    order: 13,
     imageUrl: "/images/projects/cengkrem.jpeg",
     githubUrl: "https://cengkrem.id",
   },
@@ -463,7 +520,7 @@ Built with PHP following the MVC architectural pattern for clean separation of c
     technologies: ["mysql", "mvc", "php", "javascript"],
     category: "Website Application",
     year: "2025",
-    order: 13,
+    order: 14,
     imageUrl: "/images/projects/wijaya-kusuma-craft.jpeg",
     githubUrl: "https://github.com/ahmadrizal1st/wkc-finance-dashboard",
   },
@@ -493,7 +550,7 @@ PostgreSQL persists all link metadata and analytics events. Redis caches active 
     technologies: ["react", "typescript", "vite", "go", "redis", "postgres"],
     category: "Website Application",
     year: "2025",
-    order: 14,
+    order: 15,
     imageUrl: "/images/projects/trimurl.png",
     githubUrl: "https://github.com/ahmadrizal1st/trimurl",
   },
@@ -521,7 +578,7 @@ Built on Laravel (PHP) following repository and service patterns for clean busin
     technologies: ["laravel", "mysql", "filament", "docker"],
     category: "Website Application",
     year: "2025",
-    order: 15,
+    order: 16,
     imageUrl: "/images/projects/aquafin.png",
     githubUrl: "https://github.com/ahmadrizal1st/aquafin",
   },
@@ -551,7 +608,7 @@ Ideal for developers building and testing n8n automation workflows that integrat
     technologies: ["n8n", "docker", "ngrok"],
     category: "Website Application",
     year: "2025",
-    order: 16,
+    order: 17,
     imageUrl: "/images/projects/tun8n.png",
     githubUrl: "https://github.com/ahmadrizal1st/tun8n",
   },
@@ -581,7 +638,7 @@ Structured following idiomatic Go conventions clean package organization, interf
     technologies: ["golang", "postgres", "redis"],
     category: "API",
     year: "2025",
-    order: 17,
+    order: 18,
     imageUrl: "/images/projects/url-shortener.png",
     githubUrl: "https://github.com/ahmadrizal1st/url-shortener",
   },
@@ -623,7 +680,7 @@ Astro v5 + React v19 + TypeScript on the frontend, Supabase (PostgreSQL + Auth) 
     ],
     category: "Website Application",
     year: "2026",
-    order: 18,
+    order: 19,
     imageUrl: "/images/projects/nitisaka.png",
     demoUrl: "https://nitisakastudio.com",
   },

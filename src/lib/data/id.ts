@@ -528,6 +528,41 @@ Pengeluaran, tenggat, dan tidur saling memengaruhi, tetapi biasanya dicatat di a
 **Sisi Teknis**
 Dibangun dengan Flutter, Riverpod, dan Drift, serta Kotlin untuk fitur Android seperti membaca notifikasi. Tidak ada backend: data disimpan di database terenkripsi di HP, dan backup berupa file terenkripsi yang dipegang pengguna.`,
   },
+  "999db92a-4365-4bee-a5a8-2cc112dabe64": {
+    description: "Rumah kaca pintar berbasis ESP32 dengan dashboard web langsung: sensor, kontrol iklim dan pH otomatis, serta pengaturan yang mengikuti jenis tanaman.",
+    longDescription: `Bertunas adalah rumah kaca pintar yang dibuat tim berisi tiga orang. ESP32 membaca kondisi udara, tanah, dan air, mengendalikan peralatan, lalu mengirim datanya ke dashboard web. Saya membuat dashboard, bridge data, serta pengaturan MQTT dan Firestore. Rekan tim membuat rangkaian dan firmware. Hardware saat ini berjalan sebagai simulasi di Wokwi, belum berupa alat fisik.
+
+**Masalah**
+Banyak pengendali rumah kaca menyimpan ambang batas di dalam firmware, sehingga hanya cocok untuk satu tanaman. Di sini operator memilih jeruk, melon, atau stroberi di dashboard, lalu ambang batasnya dikirim ke ESP32 tanpa mengunggah ulang firmware.
+
+**Hardware**
+- **Pengendali**: ESP32 DevKitC v4 dengan 18 pin terpakai. Semua sensor analog memakai ADC1 karena ADC2 bentrok dengan Wi-Fi.
+- **Udara dan Cahaya**: DHT22 untuk suhu dan kelembaban, serta LDR untuk cahaya.
+- **Tanah dan Air**: DS18B20 untuk suhu akar dan HC-SR04 untuk level tandon. Potensiometer menggantikan probe pH, kelembaban tanah, dan EC.
+- **Aktuator**: Servo untuk ventilasi atap dan lima relay untuk kipas, grow light, pompa irigasi, serta pompa pH naik dan turun.
+- **Tampilan Lokal**: LCD 20x4 I2C, tombol, dan buzzer untuk alarm.
+
+![Rangkaian ESP32 di Wokwi dengan sensor, LCD, servo, buzzer, dan lima relay](/images/projects/bertunas-wokwi.webp)
+
+**Firmware**
+Ditulis dengan C++ dan Arduino. Ventilasi membuka sebanding dengan suhu, sedangkan kipas, lampu, dan pompa memakai histeresis agar relay tidak berkedip. pH dikoreksi dengan dosis pendek dan jeda pencampuran, lalu dikunci dengan alarm jika tetap di luar batas. Pompa berhenti saat tandon hampir kosong.
+
+**Arsitektur**
+ESP32 dan dashboard berkomunikasi lewat broker MQTT dengan tiga topik: telemetry, config, dan command. Bridge Node.js menyimpan telemetry tiap 15 detik beserta alarm ke Firestore. Dashboard menampilkan data langsung dari MQTT dan memuat riwayat terbaru dari Firestore.
+
+![Arsitektur: ESP32, broker HiveMQ, dashboard React, bridge Node.js, dan Firestore](/images/projects/bertunas-architecture.webp)
+
+**Dashboard Web**
+- **Rumah Kaca 3D**: Adegan Three.js dengan sensor dan peralatan yang mengikuti data langsung.
+- **Grafik**: Suhu, kelembaban, cahaya, pH, dan kelembaban tanah terhadap batas tanaman aktif.
+- **Kendali Jarak Jauh**: Mode otomatis dan manual, sakelar peralatan, sudut ventilasi, dan reset kunci pH.
+- **Peringatan**: Tandon rendah, alarm pH, stres akar, dan data yang berhenti masuk.
+
+![Dashboard lengkap dengan rumah kaca 3D, kendali, dan grafik sensor](/images/projects/bertunas-dashboard.webp)
+
+**Status**
+Telemetry dari simulasi ESP32 sudah sampai ke dashboard dan Firestore saat diuji. Bagian MQTT di firmware masih diselesaikan. Broker yang dipakai adalah broker uji publik, jadi versi fisiknya perlu broker privat dengan login lebih dulu.`,
+  },
 };
 
 export const certificationsId: Record<string, CertificationText> = {
