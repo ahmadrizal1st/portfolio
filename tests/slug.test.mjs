@@ -21,6 +21,7 @@ test("slugs are unique and in the sitemap", () => {
 
 test("old links redirect to pages that exist", () => {
   const { redirects } = JSON.parse(readFileSync("vercel.json", "utf8"));
-  // the first one moves the old domain
+  // the first one moves the old domain; "/:path*" would miss the home page there
+  assert.equal(redirects[0].source, "/(.*)");
   for (const { destination } of redirects.slice(1)) assert.ok(paths.includes(destination), destination);
 });

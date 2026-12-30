@@ -1,14 +1,14 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
-          "value": "zal-portfolio.vercel.app"
+          "value": "(zal-portfolio|ahmadrizal1st)\\.vercel\\.app"
         }
       ],
-      "destination": "https://www.ahmadrizal1st.com/:path*",
+      "destination": "https://www.ahmadrizal1st.com/$1",
       "permanent": true
     },
     {
