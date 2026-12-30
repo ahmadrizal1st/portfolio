@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Code, ArrowRight } from "../components/icons";
 import { ProjectImage } from "../components/ProjectImage";
 import { SectionHeading } from "../components/SectionHeading";
+import { TechLogos } from "../components/TechLogos";
 import { Link } from "react-router-dom";
 import { useLang } from "../lib/i18n";
 import { useData } from "../lib/useData";
@@ -65,6 +66,10 @@ export function ProjectPage() {
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </span>
+                <TechLogos
+                  technologies={project.technologies}
+                  className="mt-5 border-t border-border pt-5"
+                />
               </div>
             </Link>
           ))}
@@ -90,7 +95,7 @@ export function ProjectPage() {
                   <Link
                     to={`/project/${project.slug}`}
                     viewTransition
-                    className="group block border border-border p-4 bg-card hover:border-ring transition-all h-full rounded-lg">
+                    className="group flex flex-col border border-border p-4 bg-card hover:border-ring transition-all h-full rounded-lg">
                     {/* Project Image */}
                     <div className="mb-3">
                       {project.imageUrl ? (
@@ -141,6 +146,7 @@ export function ProjectPage() {
                         </span>
                       )}
                     </div>
+                    <TechLogos technologies={project.technologies} className="mt-auto pt-4" />
                   </Link>
                 </motion.div>
               ))}
