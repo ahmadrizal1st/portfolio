@@ -10,8 +10,8 @@ import { useData } from "../lib/useData";
 export function PaperDetailPage() {
   const { t } = useLang();
   const { papers } = useData();
-  const { id } = useParams<{ id: string }>();
-  const paper = papers.find((p) => p.id === id);
+  const { slug } = useParams<{ slug: string }>();
+  const paper = papers.find((p) => p.slug === slug);
 
   return (
     <div className="min-h-screen py-12">

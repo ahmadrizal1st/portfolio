@@ -24,12 +24,16 @@ export function ProjectPage() {
           description={t("Real applications, from AI-powered finance to campus organizations. Open one to see how it works.", "Aplikasi nyata, dari keuangan berbasis AI sampai organisasi kampus. Buka salah satu untuk melihat cara kerjanya.")}
         />
 
+        <p className="mb-8 text-sm text-muted-foreground">
+          {t("Disclaimer: data shown in the project screenshots is dummy data.", "Disclaimer: data yang tampil di tangkapan layar proyek adalah data dummy.")}
+        </p>
+
         {/* each card sticks and the next one slides over it */}
         <div className="mb-20 space-y-6">
           {featuredProjects.map((project, index) => (
             <Link
               key={project.id}
-              to={`/project/${project.id}`}
+              to={`/project/${project.slug}`}
               viewTransition
               style={{ top: `${1 + index * 0.75}rem` }}
               className="group grid overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-ring md:sticky md:min-h-[28rem] md:grid-cols-5"
@@ -84,7 +88,7 @@ export function ProjectPage() {
                   }}
                 >
                   <Link
-                    to={`/project/${project.id}`}
+                    to={`/project/${project.slug}`}
                     viewTransition
                     className="group block border border-border p-4 bg-card hover:border-ring transition-all h-full rounded-lg">
                     {/* Project Image */}

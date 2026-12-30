@@ -5,9 +5,9 @@ const detailPages = (route, dataFile) =>
   [
     ...fs
       .readFileSync(`./src/lib/data/${dataFile}.ts`, "utf8")
-      .matchAll(/^ {4}id: "(.+)"/gm),
-  ].map(([, id]) => ({
-    url: `/${route}/${id}`,
+      .matchAll(/^ {4}slug: "(.+)"/gm),
+  ].map(([, slug]) => ({
+    url: `/${route}/${slug}`,
     changefreq: "monthly",
     priority: 0.8,
   }));
@@ -22,7 +22,7 @@ const links = [
 
 (async () => {
   const sitemap = new SitemapStream({
-    hostname: "https://ahmadrizal1st.com",
+    hostname: "https://www.ahmadrizal1st.com",
   });
 
   links.forEach((link) => sitemap.write(link));

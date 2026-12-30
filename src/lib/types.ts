@@ -2,6 +2,8 @@
 
 export interface Experience {
   id: string;
+  /** used in the URL; keep it once published */
+  slug: string;
   year: string;
   position: string;
   company: string;
@@ -36,6 +38,7 @@ export interface Certification {
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   description: string;
   longDescription: string;
@@ -45,6 +48,7 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   figmaUrl?: string;
+  inDevelopment?: boolean;
   featured: boolean;
   year: string;
   order: number;
@@ -52,6 +56,7 @@ export interface Project {
 
 export interface Paper {
   id: string;
+  slug: string;
   title: string;
   authors: string[];
   venue: string;

@@ -3,6 +3,7 @@ import { Experience } from "../types";
 export const experiences: Experience[] = [
   {
     id: "b21f0de3-1c34-419d-924e-6ddfe52aec22",
+    slug: "software-engineer-intern-enam-kubuku",
     year: "2026",
     position: "Software Engineer Intern",
     company: "PT Enam Kubuku Indonesia",
@@ -35,6 +36,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "669369d9-f9be-4acf-80ca-95ef374f2640",
+    slug: "software-engineer-efea-inovasi-solusi",
     year: "2026",
     position: "Software Engineer",
     company: "PT Efea Inovasi Solusi",
@@ -66,6 +68,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "55a5f0ae-cb5d-40c1-bf87-738af214328e",
+    slug: "lab-assistant-platform-based-programming",
     year: "2026",
     position: "Laboratory Assistant - Platform-Based Programming",
     company: "Universitas AKPRIND Indonesia",
@@ -88,6 +91,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "9f0070e6-b86a-467b-a71e-224a8fabb103",
+    slug: "programmer-intern-sistem-kesehatan-indonesia",
     year: "2026",
     position: "Programmer Intern",
     company: "PT Sistem Kesehatan Indonesia",
@@ -106,6 +110,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "1b9907ce-98fe-4566-a0ab-91f009c29d97",
+    slug: "lab-assistant-database-management-systems",
     year: "2025",
     position: "Laboratory Assistant - Database Management Systems",
     company: "Universitas AKPRIND Indonesia",
@@ -134,6 +139,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "b6adb68b-40d7-4ca0-8678-d35c61d601df",
+    slug: "lab-assistant-operating-systems",
     year: "2025",
     position: "Laboratory Assistant - Operating Systems",
     company: "Universitas AKPRIND Indonesia",
@@ -157,6 +163,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "fb70ed35-7517-44b6-8ce2-d61ccf380cb4",
+    slug: "lab-assistant-object-oriented-programming",
     year: "2025",
     position: "Laboratory Assistant - Object-Oriented Programming",
     company: "Universitas AKPRIND Indonesia",
@@ -180,6 +187,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "a1e0e7c4-6720-44ef-88f0-6571c3bd1cb4",
+    slug: "ict-teacher-taruna-al-quran",
     year: "2025",
     position: "Extracurricular ICT Teacher",
     company: "Pondok Pesantren Taruna Al-Qur’an",
@@ -217,6 +225,7 @@ Guided students to develop digital literacy, improve their computer proficiency,
   },
   {
     id: "c827b135-420c-4603-b46e-4269af4c3f43",
+    slug: "documentation-coordinator-akprind-sport-week",
     year: "2025",
     position: "Documentation Coordinator, AKPRIND Sport Week 2025",
     company: "Universitas AKPRIND Indonesia",
@@ -239,6 +248,7 @@ Guided students to develop digital literacy, improve their computer proficiency,
   },
   {
     id: "a72d6cd0-2382-45ad-89a8-3f4db40cd01e",
+    slug: "lab-assistant-structured-programming",
     year: "2025",
     position: "Laboratory Assistant – Structured Programming",
     company: "Universitas AKPRIND Indonesia",
@@ -272,6 +282,7 @@ Universitas AKPRIND Indonesia
   },
   {
     id: "c36bcd6f-4948-473f-aa30-17ebd383af96",
+    slug: "lab-assistant-data-structures",
     year: "2025",
     position: "Laboratory Assistant – Data Structures",
     company: "Universitas AKPRIND Indonesia",
@@ -308,6 +319,7 @@ Universitas AKPRIND Indonesia
   },
   {
     id: "8b9f3302-3e0e-4f42-84bf-2886d0ebd66d",
+    slug: "lab-assistant-algorithm-basic-programming",
     year: "2024",
     position: "Laboratory Assistant – Algorithm and Basic Programming",
     company: "Universitas AKPRIND Indonesia",
@@ -341,6 +353,7 @@ Universitas AKPRIND Indonesia
   },
   {
     id: "38e8608f-1222-4af0-b1ed-bc5ae5608e2b",
+    slug: "general-secretary-humanika",
     year: "2025",
     position: "General Secretary",
     company: "HUMANIKA | Universitas AKPRIND Indonesia",
@@ -365,6 +378,7 @@ Universitas AKPRIND Indonesia
   },
   {
     id: "312f3447-a1a4-4ea6-ae03-096865ac4536",
+    slug: "research-and-development-humanika",
     year: "2024",
     position: "Research and Development",
     company: "HUMANIKA | Universitas AKPRIND Indonesia",
@@ -382,6 +396,7 @@ Universitas AKPRIND Indonesia
   },
   {
     id: "a8b9460d-f336-45d1-b4cb-b4db05180e79",
+    slug: "documentation-design-ppk-ormawa-humanika",
     year: "2024",
     position:
       "Documentation Design and Publication PPK ORMAWA HUMANIKA | Universitas AKPRIND Indonesia",

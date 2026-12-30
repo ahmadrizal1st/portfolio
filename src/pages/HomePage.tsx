@@ -18,7 +18,7 @@ export function HomePage() {
   const { t } = useLang();
   const facts = [
     { value: 3, label: t("tech companies worked with", "perusahaan teknologi") },
-    { value: projects.length, label: t("applications built", "aplikasi dibuat") },
+    { value: projects.filter((p) => !p.inDevelopment).length, label: t("applications built", "aplikasi dibuat") },
     { value: papers.length, label: t("research papers", "publikasi ilmiah") },
     { value: 7, label: t("programming courses taught", "mata kuliah pemrograman diajar") },
   ];

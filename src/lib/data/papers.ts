@@ -3,6 +3,7 @@ import { Paper } from "../types";
 export const papers: Paper[] = [
   {
     id: "2d44d374-7bb6-4855-b513-fcb6a9a4d524",
+    slug: "yolov8-waste-detection-small-businesses",
     title:
       "Accuracy and Computational Efficiency of YOLOv8 Waste Detection for Small Waste Management Businesses",
     authors: [
@@ -23,6 +24,7 @@ export const papers: Paper[] = [
   },
   {
     id: "a817bc47-633c-4fd8-9591-990a5eb13c42",
+    slug: "kilonin-circular-economy-platform",
     title:
       "Kilonin: A Circular Economy Platform Based on Design Science Research to Enhance Community Empowerment in the Waste Trade",
     authors: [
@@ -43,6 +45,7 @@ export const papers: Paper[] = [
   },
   {
     id: "10a1c203-f3fa-4fb9-b718-2f20834ed8a0",
+    slug: "pgvector-vs-chromadb-docker",
     title:
       "Performance and Accuracy Evaluation of PostgreSQL-pgvector and ChromaDB in Docker Containers",
     authors: [
@@ -62,6 +65,7 @@ export const papers: Paper[] = [
   },
   {
     id: "1f499f83-6710-4544-88e7-8e320a0b69e9",
+    slug: "sistem-informasi-manajemen-humanika",
     title:
       "Perancangan Sistem Informasi Manajemen Himpunan Mahasiswa Informatika AKPRIND Berbasis Web Menggunakan Next.js dan Google Drive dengan Metode Agile Scrum",
     authors: [
@@ -82,6 +86,7 @@ export const papers: Paper[] = [
   },
   {
     id: "3407237c-8ee3-4790-a346-be058661c4d5",
+    slug: "sistem-manajemen-keuangan-wijaya-kusuma-craft",
     title:
       "Sistem Informasi Manajemen Keuangan Berbasis Website Responsive Menggunakan Agile Development pada UMKM Wijaya Kusuma Craft",
     authors: [
@@ -101,6 +106,7 @@ export const papers: Paper[] = [
   },
   {
     id: "92e4cf24-0d22-46c4-b709-248f192c49aa",
+    slug: "design-thinking-keuangan-wijaya-kusuma-craft",
     title:
       "Penerapan Metode Design Thinking dalam Perancangan Sistem Manajemen Keuangan Berbasis Website Responsive untuk UMKM Wijaya Kusuma Craft",
     authors: [

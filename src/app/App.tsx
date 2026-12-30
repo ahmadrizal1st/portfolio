@@ -19,8 +19,10 @@ import { PaperDefs } from "../components/PaperSticker";
 import { Starfield } from "../components/Starfield";
 import { Footer } from "../components/Footer";
 import { LangProvider } from "../lib/i18n";
+import { usePageMeta } from "../lib/usePageMeta";
 
 function AppContent() {
+  usePageMeta();
   return (
     <div className="relative isolate min-h-screen bg-background text-foreground">
       <PaperDefs />
@@ -46,9 +48,9 @@ const router = createBrowserRouter([
         path: `/${id}`,
         element: <Navigate to={`/#${id}`} replace />,
       })),
-      { path: "/experience/:id", element: <ExperienceDetailPage /> },
-      { path: "/project/:id", element: <ProjectDetailPage /> },
-      { path: "/paper/:id", element: <PaperDetailPage /> },
+      { path: "/experience/:slug", element: <ExperienceDetailPage /> },
+      { path: "/project/:slug", element: <ProjectDetailPage /> },
+      { path: "/paper/:slug", element: <PaperDetailPage /> },
       { path: "/resume", element: <ResumePage /> },
       { path: "*", element: <NotFoundPage /> },
     ],

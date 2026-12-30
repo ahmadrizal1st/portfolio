@@ -1,3 +1,196 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "zal-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://www.ahmadrizal1st.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/experience/b21f0de3-1c34-419d-924e-6ddfe52aec22",
+      "destination": "/experience/software-engineer-intern-enam-kubuku",
+      "permanent": true
+    },
+    {
+      "source": "/experience/669369d9-f9be-4acf-80ca-95ef374f2640",
+      "destination": "/experience/software-engineer-efea-inovasi-solusi",
+      "permanent": true
+    },
+    {
+      "source": "/experience/55a5f0ae-cb5d-40c1-bf87-738af214328e",
+      "destination": "/experience/lab-assistant-platform-based-programming",
+      "permanent": true
+    },
+    {
+      "source": "/experience/9f0070e6-b86a-467b-a71e-224a8fabb103",
+      "destination": "/experience/programmer-intern-sistem-kesehatan-indonesia",
+      "permanent": true
+    },
+    {
+      "source": "/experience/1b9907ce-98fe-4566-a0ab-91f009c29d97",
+      "destination": "/experience/lab-assistant-database-management-systems",
+      "permanent": true
+    },
+    {
+      "source": "/experience/b6adb68b-40d7-4ca0-8678-d35c61d601df",
+      "destination": "/experience/lab-assistant-operating-systems",
+      "permanent": true
+    },
+    {
+      "source": "/experience/fb70ed35-7517-44b6-8ce2-d61ccf380cb4",
+      "destination": "/experience/lab-assistant-object-oriented-programming",
+      "permanent": true
+    },
+    {
+      "source": "/experience/a1e0e7c4-6720-44ef-88f0-6571c3bd1cb4",
+      "destination": "/experience/ict-teacher-taruna-al-quran",
+      "permanent": true
+    },
+    {
+      "source": "/experience/c827b135-420c-4603-b46e-4269af4c3f43",
+      "destination": "/experience/documentation-coordinator-akprind-sport-week",
+      "permanent": true
+    },
+    {
+      "source": "/experience/a72d6cd0-2382-45ad-89a8-3f4db40cd01e",
+      "destination": "/experience/lab-assistant-structured-programming",
+      "permanent": true
+    },
+    {
+      "source": "/experience/c36bcd6f-4948-473f-aa30-17ebd383af96",
+      "destination": "/experience/lab-assistant-data-structures",
+      "permanent": true
+    },
+    {
+      "source": "/experience/8b9f3302-3e0e-4f42-84bf-2886d0ebd66d",
+      "destination": "/experience/lab-assistant-algorithm-basic-programming",
+      "permanent": true
+    },
+    {
+      "source": "/experience/38e8608f-1222-4af0-b1ed-bc5ae5608e2b",
+      "destination": "/experience/general-secretary-humanika",
+      "permanent": true
+    },
+    {
+      "source": "/experience/312f3447-a1a4-4ea6-ae03-096865ac4536",
+      "destination": "/experience/research-and-development-humanika",
+      "permanent": true
+    },
+    {
+      "source": "/experience/a8b9460d-f336-45d1-b4cb-b4db05180e79",
+      "destination": "/experience/documentation-design-ppk-ormawa-humanika",
+      "permanent": true
+    },
+    {
+      "source": "/project/59b3476b-1bf9-4408-8115-7393900d3c0d",
+      "destination": "/project/arsis",
+      "permanent": true
+    },
+    {
+      "source": "/project/5007b31f-2345-4e52-9a91-159a885b5ba7",
+      "destination": "/project/bo-perpus",
+      "permanent": true
+    },
+    {
+      "source": "/project/46e9abbb-1408-4839-b7c8-fc17cd0deb47",
+      "destination": "/project/mora",
+      "permanent": true
+    },
+    {
+      "source": "/project/5da5484c-f908-432e-9184-565ea9215dec",
+      "destination": "/project/humanika",
+      "permanent": true
+    },
+    {
+      "source": "/project/9f5cb67a-4896-4b7d-aef6-4fc93664efad",
+      "destination": "/project/keeper-app",
+      "permanent": true
+    },
+    {
+      "source": "/project/a006c649-33c9-4180-86d3-52deb8a0abac",
+      "destination": "/project/kilonin",
+      "permanent": true
+    },
+    {
+      "source": "/project/a7bbeaa2-1c20-4649-a9a9-c58cfcd79f08",
+      "destination": "/project/cadira-rental",
+      "permanent": true
+    },
+    {
+      "source": "/project/883f52ac-65dd-4011-84ff-19e246e50cf2",
+      "destination": "/project/cengkrem",
+      "permanent": true
+    },
+    {
+      "source": "/project/fbf28e24-dafd-4f84-94aa-ddac3c4d51ec",
+      "destination": "/project/wijaya-kusuma-craft",
+      "permanent": true
+    },
+    {
+      "source": "/project/5347542c-9d93-4f95-9345-1576939ea12f",
+      "destination": "/project/trimurl",
+      "permanent": true
+    },
+    {
+      "source": "/project/39c74677-1b91-4d39-881f-90f9b1b0640d",
+      "destination": "/project/aquafin",
+      "permanent": true
+    },
+    {
+      "source": "/project/6c96659d-2ea0-4a33-a96f-a014fd9b34d9",
+      "destination": "/project/tun8n",
+      "permanent": true
+    },
+    {
+      "source": "/project/0e646b37-a7ab-4458-ba87-7049b4847cff",
+      "destination": "/project/url-shortener",
+      "permanent": true
+    },
+    {
+      "source": "/project/0e81adb3-c021-48ef-8d64-137acb8d0dba",
+      "destination": "/project/nitisaka-studio",
+      "permanent": true
+    },
+    {
+      "source": "/paper/2d44d374-7bb6-4855-b513-fcb6a9a4d524",
+      "destination": "/paper/yolov8-waste-detection-small-businesses",
+      "permanent": true
+    },
+    {
+      "source": "/paper/a817bc47-633c-4fd8-9591-990a5eb13c42",
+      "destination": "/paper/kilonin-circular-economy-platform",
+      "permanent": true
+    },
+    {
+      "source": "/paper/10a1c203-f3fa-4fb9-b718-2f20834ed8a0",
+      "destination": "/paper/pgvector-vs-chromadb-docker",
+      "permanent": true
+    },
+    {
+      "source": "/paper/1f499f83-6710-4544-88e7-8e320a0b69e9",
+      "destination": "/paper/sistem-informasi-manajemen-humanika",
+      "permanent": true
+    },
+    {
+      "source": "/paper/3407237c-8ee3-4790-a346-be058661c4d5",
+      "destination": "/paper/sistem-manajemen-keuangan-wijaya-kusuma-craft",
+      "permanent": true
+    },
+    {
+      "source": "/paper/92e4cf24-0d22-46c4-b709-248f192c49aa",
+      "destination": "/paper/design-thinking-keuangan-wijaya-kusuma-craft",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(about|experience|project|paper|certification|contact)",
+      "destination": "/index.html"
+    }
+  ]
 }

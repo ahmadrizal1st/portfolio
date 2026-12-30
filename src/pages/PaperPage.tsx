@@ -32,7 +32,7 @@ export function PaperPage() {
               transition={{ delay: index * 0.1 }}
             >
               <Link
-                to={`/paper/${paper.id}`}
+                to={`/paper/${paper.slug}`}
                 className="group flex h-full flex-col border border-border p-5 bg-card hover:border-ring transition-all rounded-lg"
               >
                 <div className="flex items-start justify-between gap-4 mb-3">

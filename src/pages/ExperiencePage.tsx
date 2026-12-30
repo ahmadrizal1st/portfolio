@@ -97,7 +97,7 @@ export function ExperiencePage() {
                   className="border-b border-border"
                 >
                   <Link
-                    to={`/experience/${exp.id}`}
+                    to={`/experience/${exp.slug}`}
                     className="group flex items-center gap-4 py-6"
                   >
                     <div className="flex-1 min-w-0">

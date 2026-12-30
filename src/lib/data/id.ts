@@ -435,6 +435,99 @@ Supabase Auth dengan sesi di cookie HTTP-only, middleware Astro menjaga rute /ad
 **Tech Stack**
 Astro v5, React v19, TypeScript, Supabase, Drizzle ORM, Cloudflare R2 + CDN, dan Vercel.`,
   },
+  "e9007c7c-9fda-4e7d-8228-f920ccec7dda": {
+    description: "Aplikasi multi-tenant untuk tempat servis HP dan komputer: order, sparepart, pembayaran, dan link status untuk pelanggan.",
+    longDescription: `Niagan adalah platform software usaha milik saya sendiri, dengan aplikasi terpisah untuk tiap jenis usaha. Niagan Servis, untuk tempat servis HP dan komputer, adalah aplikasi pertama yang saya bangun.
+
+**Masalah**
+Tempat servis harus mengingat barang siapa yang terlambat, sparepart apa yang kurang, dan siapa yang belum bayar. Niagan Servis menampilkan semuanya di layar pertama, untuk pemilik maupun teknisi.
+
+**Fitur Utama**
+- **Order**: Data perangkat, foto kondisi, dan tahapan yang jelas dari diterima sampai diambil, termasuk klaim garansi.
+- **Link Status Pelanggan**: Pelanggan memantau servis dan menyetujui biaya lewat link atau kode QR, tanpa akun.
+- **Sparepart**: Mutasi stok, harga beli, dan sparepart yang dipakai di tiap order.
+- **Pembayaran dan Kas**: Uang muka, tagihan belum lunas, nota, dan kas harian.
+- **Dasbor dan Laporan**: Satu tampilan untuk kerja harian dan satu untuk bisnis, lengkap dengan laba kotor.
+- **Akses Staf**: Peran terpisah untuk pemilik, admin, dan teknisi, login dua langkah untuk pemilik, serta catatan aktivitas.
+
+**Arsitektur**
+- **Monorepo**: API, aplikasi web, kontrak, dan paket bersama ada di satu repositori yang dikelola dengan pnpm dan Turborepo.
+- **Backend Modular**: API Go dengan chi dan pgx, dibagi menjadi modul servis, stok, kas, dan langganan. Worker terpisah menjalankan tugas harian seperti pengingat langganan.
+- **Satu Kontrak API**: Berkas OpenAPI menjelaskan setiap endpoint, lalu Orval mengubahnya menjadi hook TanStack Query bertipe untuk aplikasi web.
+- **Layar Bersama**: Layar React menerima data lewat props tanpa tahu asalnya, sehingga bisa dipakai ulang di luar versi cloud.
+
+**Data dan Keamanan**
+Banyak usaha memakai satu database PostgreSQL. Row-level security memisahkan datanya, dan API menolak berjalan dengan user database yang bisa melewatinya. PIN perangkat dienkripsi dengan AES-GCM, dan tes backend berjalan di database PostgreSQL asli.
+
+**Status**
+Versi untuk servis HP dan komputer hampir selesai. Berikutnya adalah bengkel, laundry, serta servis elektronik dan AC.`,
+  },
+  "f52505c2-ad66-4f92-a4da-f34c8d2a6ef8": {
+    description: "Desain dasbor kasir untuk toko: penjualan hari ini, uang di laci, dan barang yang perlu dibeli lagi.",
+    longDescription: `Niagan POS adalah aplikasi kasir di Niagan, platform software usaha milik saya. Ini desain dasbornya untuk desktop, tablet, dan HP. Aplikasinya sendiri belum dibangun. Rencananya memakai fondasi yang sama dengan Niagan Servis: API Go, PostgreSQL, dan komponen React bersama.
+
+**Masalah**
+Pemilik toko perlu tahu tiga hal sepanjang hari: bagaimana penjualannya, apakah uang kasnya cocok, dan barang apa yang hampir habis.
+
+**Di Layar Utama**
+- **Penjualan Hari Ini**: Transaksi per jam, dibandingkan dengan hari yang sama biasanya.
+- **Uang di Laci**: Jumlah yang seharusnya ada saat kas ditutup.
+- **Daftar Belanja**: Barang yang perlu dibeli untuk 7 hari ke depan menurut sisa stok dan penjualan harian, beserta modalnya.
+- **Laba Kotor**: Penjualan dikurangi diskon, retur, dan harga beli.
+
+**Pendekatan Desain**
+Semua aplikasi Niagan memakai komponen dan tata letak yang sama. Tiap aplikasi punya warna, ikon, dan informasi yang sesuai dengan usahanya.`,
+  },
+  "8a812d9d-5c93-4e5e-ae5d-3821cbb28199": {
+    description: "Desain dasbor untuk kos dan penginapan: kamar, penghuni, pesanan, dan tagihan.",
+    longDescription: `Niagan Sewa adalah aplikasi sewa di Niagan, platform software usaha milik saya. Ini desain dasbornya untuk desktop, tablet, dan HP. Aplikasinya sendiri belum dibangun. Rencananya memakai fondasi yang sama dengan Niagan Servis: API Go, PostgreSQL, dan komponen React bersama.
+
+**Satu Aplikasi, Dua Jenis Usaha**
+Kos menagih sewa tiap bulan, sedangkan penginapan menjual malam. Keduanya memakai satu aplikasi, tetapi masing-masing dibuka dengan tampilan yang dibutuhkan.
+
+**Kos**
+- **Peta Kamar**: Semua kamar per lantai, dengan warna untuk lunas, jatuh tempo, telat, akan keluar, atau kosong.
+- **Perlu Ditagih**: Penghuni yang telat beserta kebiasaan bayar dan tunggakannya.
+- **Kamar Kosong**: Sewa yang tidak masuk sejak kamar kosong.
+
+**Penginapan**
+- **Kalender Unit**: Pesanan per unit, harga per malam, dan jumlah unit yang masih kosong.
+- **Tamu Hari Ini**: Siapa yang masuk, keluar, dan belum lunas.
+
+![Dasbor Niagan Sewa untuk penginapan di laptop dan HP](/images/projects/niagan-sewa-penginapan.webp)`,
+  },
+  "704ddc68-9da8-4c88-a16c-6988ad9d1d7d": {
+    description: "Desain dasbor untuk bimbel dan kursus: jadwal kelas, absensi, dan paket siswa.",
+    longDescription: `Niagan Kelas adalah aplikasi kelas di Niagan, platform software usaha milik saya. Ini desain dasbornya untuk desktop, tablet, dan HP. Aplikasinya sendiri belum dibangun. Rencananya memakai fondasi yang sama dengan Niagan Servis: API Go, PostgreSQL, dan komponen React bersama.
+
+**Masalah**
+Bimbel sering menjual paket dengan jumlah pertemuan tertentu. Kelas yang belum diabsen atau siswa yang paketnya sudah habis mudah terlewat.
+
+**Di Layar Utama**
+- **Kelas Hari Ini**: Garis waktu per pengajar dengan jumlah kursi terisi dan penanda jam sekarang.
+- **Absensi**: Pengingat saat kelas sudah mulai tetapi siswanya belum diabsen.
+- **Waktunya Perpanjang**: Pertemuan terpakai per siswa, sehingga staf bisa mengingatkan sebelum paket habis.
+- **Mulai Jarang Datang**: Siswa yang mulai sering tidak hadir.
+
+**Pendekatan Desain**
+Di HP, kelas yang sedang berjalan tampil paling atas dengan satu tombol untuk mengisi absensi. Jadwal berikutnya menyusul di bawahnya.`,
+  },
+  "b83b2849-31df-4479-870f-7ff8556ab939": {
+    description: "Aplikasi Android untuk mengelola uang, waktu, dan kesehatan di satu tempat, dengan maskot kapibara dan semua data tersimpan di HP.",
+    longDescription: `Capiko adalah aplikasi Android yang menyatukan uang, waktu, dan kesehatan di satu tempat, ditemani kapibara bernama Capy. Ini produk saya sendiri dan masih dalam pengembangan.
+
+**Masalah**
+Pengeluaran, tenggat, dan tidur saling memengaruhi, tetapi biasanya dicatat di aplikasi yang berbeda. Capiko menampilkannya berdampingan di satu beranda dengan skor seimbang harian.
+
+**Isi Aplikasi**
+- **Rubi (Uang)**: Catat cepat seperti "kopken 22rb", akun, anggaran, tagihan, target tabungan, dan usulan transaksi dari notifikasi bank dan e-wallet.
+- **Huko (Waktu)**: Tugas, jadwal, pengingat dokumen administrasi, jurnal, dan timer fokus.
+- **Poni (Kesehatan)**: Langkah dan tidur dari Health Connect, air minum, mood, dan pengingat obat.
+- **Tanya Capy**: Tanya soal data sendiri atau catat dengan bahasa sehari-hari. Capy hanya mengusulkan, pengguna yang menyetujui.
+
+**Sisi Teknis**
+Dibangun dengan Flutter, Riverpod, dan Drift, serta Kotlin untuk fitur Android seperti membaca notifikasi. Tidak ada backend: data disimpan di database terenkripsi di HP, dan backup berupa file terenkripsi yang dipegang pengguna.`,
+  },
 };
 
 export const certificationsId: Record<string, CertificationText> = {

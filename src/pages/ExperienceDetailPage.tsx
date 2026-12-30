@@ -7,8 +7,8 @@ import { useData } from "../lib/useData";
 export function ExperienceDetailPage() {
   const { t } = useLang();
   const { experiences } = useData();
-  const { id } = useParams<{ id: string }>();
-  const exp = experiences.find((e) => e.id === id);
+  const { slug } = useParams<{ slug: string }>();
+  const exp = experiences.find((e) => e.slug === slug);
 
   return (
     <div className="min-h-screen py-12">

@@ -9,7 +9,7 @@ interface ProjectImageProps {
 
 /** Card image that grows into the detail page image (and back). */
 export function ProjectImage({ project, alt, className }: ProjectImageProps) {
-  const transitioning = useViewTransitionState(`/project/${project.id}`);
+  const transitioning = useViewTransitionState(`/project/${project.slug}`);
 
   return (
     <img

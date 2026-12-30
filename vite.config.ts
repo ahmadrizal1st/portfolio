@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { staticPages } from "./static-pages";
 
 // `vite dev` does not run Vercel functions, so serve api/contact.ts here
 function contactApi(): Plugin {
@@ -45,6 +46,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     contactApi(),
+    staticPages(),
   ],
   resolve: {
     alias: {

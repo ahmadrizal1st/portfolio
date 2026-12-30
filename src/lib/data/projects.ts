@@ -4,6 +4,7 @@ export const projects: Project[] = [
   // Featured projects
   {
     id: "59b3476b-1bf9-4408-8115-7393900d3c0d",
+    slug: "arsis",
     featured: true,
     title: "Arsis",
     description:
@@ -37,6 +38,7 @@ Built with Laravel 12 and PostgreSQL. Many institutions share one application, a
   },
   {
     id: "5007b31f-2345-4e52-9a91-159a885b5ba7",
+    slug: "bo-perpus",
     featured: true,
     title: "BO Perpus",
     description:
@@ -69,7 +71,92 @@ Built with Laravel 11 on a multi-tenant database, with Tailwind CSS and Alpine.j
     imageUrl: "/images/projects/backoffice.png",
   },
   {
+    id: "e9007c7c-9fda-4e7d-8228-f920ccec7dda",
+    slug: "niagan-servis",
+    featured: true,
+    inDevelopment: true,
+    title: "Niagan Servis",
+    description:
+      "A multi-tenant app for phone and computer repair shops: orders, spare parts, payments, and a status link for customers.",
+    longDescription: `Niagan is my own software platform for small businesses, with a separate app for each type of business. Niagan Servis, for phone and computer repair shops, is the first one I am building.
+
+**The Problem**
+A repair shop has to remember whose device is late, which parts are missing, and who has not paid. Niagan Servis puts those on the first screen, for the owner and the technicians.
+
+**Key Features**
+- **Orders**: Device details, condition photos, and clear stages from received to picked up, including warranty claims.
+- **Customer Status Link**: Customers follow the repair and approve the cost from a link or QR code, without an account.
+- **Spare Parts**: Stock movements, purchase prices, and parts used in each order.
+- **Payments and Cash**: Down payments, unpaid bills, receipts, and a daily cash record.
+- **Dashboard and Reports**: One view for daily work and one for the business, with gross profit.
+- **Staff Access**: Separate roles for owner, admin, and technician, two-factor login for owners, and an activity log.
+
+**Architecture**
+- **Monorepo**: The API, web app, contracts, and shared packages live in one repository managed with pnpm and Turborepo.
+- **Modular Backend**: A Go API with chi and pgx, split into modules for repair, inventory, cash, and subscriptions. A separate worker handles daily jobs such as subscription reminders.
+- **One API Contract**: OpenAPI files describe every endpoint, and Orval turns them into typed TanStack Query hooks for the web app.
+- **Shared Screens**: React screens receive data through props and do not know where it comes from, so they can be reused outside the cloud version.
+
+**Data and Security**
+Many businesses share one PostgreSQL database. Row-level security keeps their data separate, and the API refuses to start with a database user that can bypass it. Device PINs are encrypted with AES-GCM, and backend tests run against a real PostgreSQL database.
+
+**Status**
+The version for phone and computer repair is nearly complete. Support for vehicle workshops, laundries, and home appliance repair comes next.`,
+    technologies: [
+      "go",
+      "chi",
+      "postgresql",
+      "openapi",
+      "react",
+      "typescript",
+      "vite",
+      "tanstack query",
+      "tailwindcss",
+      "turborepo",
+    ],
+    category: "Website Application",
+    year: "2026",
+    order: 2,
+    imageUrl: "/images/projects/niagan-servis.webp",
+  },
+  {
+    id: "b83b2849-31df-4479-870f-7ff8556ab939",
+    slug: "capiko",
+    featured: true,
+    inDevelopment: true,
+    title: "Capiko",
+    description:
+      "An Android app for managing money, time, and health in one place, with a capybara mascot and all data stored on the phone.",
+    longDescription: `Capiko is an Android app that brings money, time, and health into one place, guided by a capybara named Capy. It is my own product and still in development.
+
+**The Problem**
+Spending, deadlines, and sleep affect each other, but people usually track them in separate apps. Capiko puts them side by side on one home screen with a daily balance score.
+
+**Inside the App**
+- **Rubi (Money)**: Quick entry such as "kopken 22rb", accounts, budgets, bills, savings goals, and transactions suggested from bank and e-wallet notifications.
+- **Huko (Time)**: Tasks, schedules, reminders for official documents, a journal, and a focus timer.
+- **Poni (Health)**: Steps and sleep from Health Connect, water, mood, and medicine reminders.
+- **Tanya Capy**: Ask about your own data or write a note in everyday language. Capy only suggests, and the user approves.
+
+**Technical Highlights**
+Built with Flutter, Riverpod, and Drift, with Kotlin for Android features such as reading notifications. There is no backend: data stays in an encrypted database on the phone, and backups are encrypted files the user keeps.`,
+    technologies: [
+      "flutter",
+      "dart",
+      "riverpod",
+      "drift",
+      "sqlite",
+      "kotlin",
+      "health connect",
+    ],
+    category: "Mobile Application",
+    year: "2026",
+    order: 3,
+    imageUrl: "/images/projects/capiko.webp",
+  },
+  {
     id: "46e9abbb-1408-4839-b7c8-fc17cd0deb47",
+    slug: "mora",
     featured: true,
     title: "Mora",
     description:
@@ -104,13 +191,165 @@ Built on a React + Vite frontend with TypeScript, a Laravel PHP backend serving 
     ],
     category: "Website Application",
     year: "2026",
-    order: 2,
+    order: 4,
     imageUrl: "/images/projects/mora.png",
     githubUrl: "https://github.com/ahmadrizal1st/mora",
   },
   {
-    id: "5da5484c-f908-432e-9184-565ea9215dec",
+    id: "9f5cb67a-4896-4b7d-aef6-4fc93664efad",
+    slug: "keeper-app",
     featured: true,
+    title: "Keeper App",
+    description:
+      "Developed a mobile file storage app with Firebase and Room  enabling offline-first access and cloud synchronization for seamless file management.",
+    longDescription: `Keeper App is an Android mobile application built around an offline-first architecture, ensuring users can access and manage their files regardless of network connectivity with seamless cloud synchronization whenever a connection is available.
+
+**Offline-First Architecture**
+The application uses Room Database (an abstraction over SQLite) as its local data store. All file metadata names, paths, folder structure, and sync status is persisted locally, enabling instant access without any network dependency. A background sync service reconciles local and cloud states when connectivity is restored.
+
+**Cloud Storage & Authentication**
+Firebase powers the cloud layer: Firebase Authentication handles secure user sign-in (email/password and Google Sign-In), while Firebase Cloud Storage manages the actual file uploads and downloads. Real-time sync listeners ensure the UI reflects the latest cloud state automatically.
+
+**File Management Features**
+Users can upload any file type (documents, images, videos, audio), organize files into custom folder hierarchies, rename and delete entries, and search across their entire file library. A file preview system renders common formats (images, PDFs, text) inline without requiring a separate app.
+
+**Technical Implementation**
+Built natively in Kotlin following the MVVM architecture pattern with Android Jetpack components (LiveData, ViewModel, Navigation Component). Coroutines handle all asynchronous operations from database queries to network requests ensuring a smooth, non-blocking UI. The sync engine uses a last-write-wins conflict resolution strategy with optimistic UI updates for perceived responsiveness.`,
+    technologies: ["kotlin", "firebase", "room", "sqlite"],
+    category: "Mobile Application",
+    year: "2025",
+    order: 5,
+    imageUrl: "/images/projects/keeper-app.png",
+    githubUrl: "https://github.com/ahmadrizal1st/keeper-app",
+  },
+  {
+    id: "a006c649-33c9-4180-86d3-52deb8a0abac",
+    slug: "kilonin",
+    featured: true,
+    title: "Kilonin",
+    description:
+      "A mobile app design for selling household waste to nearby collectors. Finalist in the UX Design competition at ITCC 2026, Universitas Udayana.",
+    longDescription: `Kilonin is a mobile app design that connects people who have recyclable waste with the collectors and waste banks that buy it. I led a team of 3 designing it in Figma with Design Thinking, from wireframes to a high-fidelity prototype. The design was a finalist in the UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held by Universitas Udayana.
+
+**The Problem**
+People who want to sell their waste often do not know the fair price or who will pick it up, and collectors spend time finding them. Kilonin puts prices, schedules, and payments in one app.
+
+**Key Screens**
+- **Search and Prices**: Browse collectors with their ratings, discounts, and price per kilogram for each type of waste.
+- **Pickup**: A map for the collector and a step-by-step status for the seller, from the schedule to the payment.
+- **Weighing**: The collector enters the weight of each item and the total is calculated before both sides finish the transaction.
+- **Wallet and Rewards**: A balance for bills and e-wallet transfers, plus daily rewards, vouchers, and weekly challenges.
+- **Collector Side**: Separate screens for activity, income, catalog, and achievements.
+
+**Design Style**
+Pixel-art icons and illustrations, a bright green base, and thick outlines give the app a playful, game-like look. The interface is in Indonesian.`,
+    technologies: ["figma", "ux design", "ui design"],
+    category: "UX Design",
+    year: "2026",
+    order: 6,
+    imageUrl: "/images/projects/kilonin-uxdesign.webp",
+    figmaUrl:
+      "https://www.figma.com/design/2SNrRTksyoX0c5YHzMxvGf/KILONIN?node-id=2-23",
+  },
+  {
+    id: "f52505c2-ad66-4f92-a4da-f34c8d2a6ef8",
+    slug: "niagan-pos",
+    featured: true,
+    inDevelopment: true,
+    title: "Niagan POS",
+    description:
+      "Dashboard design for a shop's point of sale: today's sales, cash in the drawer, and what to restock.",
+    longDescription: `Niagan POS is the point of sale app in Niagan, my software platform for small businesses. This is the dashboard design for desktop, tablet, and mobile. The app itself has not been built yet. It is planned to use the same foundation as Niagan Servis: a Go API, PostgreSQL, and shared React components.
+
+**The Problem**
+A shop owner needs to know three things during the day: how sales are going, whether the cash matches, and what is about to run out.
+
+**On the Main Screen**
+- **Today's Sales**: Transactions per hour compared with a usual day of the same name.
+- **Cash Drawer**: The amount that should be there when the register closes.
+- **Restock List**: What to buy for the next 7 days, based on remaining stock and daily sales, with the cost.
+- **Gross Profit**: Sales minus discounts, returns, and purchase prices.
+
+**Design Approach**
+All Niagan apps share the same components and layout. Each has its own color, icons, and information that fits the business.`,
+    technologies: [
+      "ux design",
+      "ui design",
+      "responsive design",
+    ],
+    category: "UX Design",
+    year: "2026",
+    order: 7,
+    imageUrl: "/images/projects/niagan-pos.webp",
+  },
+  {
+    id: "8a812d9d-5c93-4e5e-ae5d-3821cbb28199",
+    slug: "niagan-sewa",
+    featured: true,
+    inDevelopment: true,
+    title: "Niagan Sewa",
+    description:
+      "Dashboard designs for boarding houses and guest houses: rooms, tenants, bookings, and bills.",
+    longDescription: `Niagan Sewa is the rental app in Niagan, my software platform for small businesses. These are the dashboard designs for desktop, tablet, and mobile. The app itself has not been built yet. It is planned to use the same foundation as Niagan Servis: a Go API, PostgreSQL, and shared React components.
+
+**One App, Two Kinds of Business**
+A boarding house collects rent every month, while a guest house sells nights. They share one app, but each opens to the view it needs.
+
+**Boarding House**
+- **Room Map**: Every room by floor, colored by paid, due, late, leaving soon, or empty.
+- **Bills to Collect**: Late tenants with their payment habits and amount owed.
+- **Empty Rooms**: Rent lost since each room became empty.
+
+**Guest House**
+- **Unit Calendar**: Bookings per unit, nightly prices, and how many units are still free.
+- **Today's Guests**: Who checks in, who checks out, and who still has to pay.
+
+![Niagan Sewa dashboard for a guest house on a laptop and a phone](/images/projects/niagan-sewa-penginapan.webp)`,
+    technologies: [
+      "ux design",
+      "ui design",
+      "responsive design",
+    ],
+    category: "UX Design",
+    year: "2026",
+    order: 8,
+    imageUrl: "/images/projects/niagan-sewa-kos.webp",
+  },
+  {
+    id: "704ddc68-9da8-4c88-a16c-6988ad9d1d7d",
+    slug: "niagan-kelas",
+    featured: true,
+    inDevelopment: true,
+    title: "Niagan Kelas",
+    description:
+      "Dashboard design for tutoring centers and courses: class schedule, attendance, and student packages.",
+    longDescription: `Niagan Kelas is the class app in Niagan, my software platform for small businesses. This is the dashboard design for desktop, tablet, and mobile. The app itself has not been built yet. It is planned to use the same foundation as Niagan Servis: a Go API, PostgreSQL, and shared React components.
+
+**The Problem**
+Tutoring centers often sell packages of a set number of sessions. It is easy to miss a class with no attendance filled in, or a student whose package has already run out.
+
+**On the Main Screen**
+- **Today's Classes**: A timeline per teacher with filled seats and a line for the current time.
+- **Attendance**: A reminder when a class has started and students are not marked yet.
+- **Time to Renew**: Sessions used per student, so staff can remind them before the package ends.
+- **Rarely Attending**: Students who have started to miss classes.
+
+**Design Approach**
+On mobile, the class in progress comes first with one button to fill in attendance. The rest of the day follows below it.`,
+    technologies: [
+      "ux design",
+      "ui design",
+      "responsive design",
+    ],
+    category: "UX Design",
+    year: "2026",
+    order: 9,
+    imageUrl: "/images/projects/niagan-kelas.webp",
+  },
+  {
+    id: "5da5484c-f908-432e-9184-565ea9215dec",
+    slug: "humanika",
+    featured: false,
     title: "HUMANIKA Organization Management",
     description:
       "Built a full-stack organization platform handling member registrations with Next.js & MongoDB  solving manual administrative workflows.",
@@ -137,66 +376,13 @@ The application is built with Next.js (App Router) for server-side rendering and
     ],
     category: "Website Application",
     year: "2025",
-    order: 3,
+    order: 10,
     imageUrl: "/images/projects/humanika.png",
     githubUrl: "https://github.com/ahmadrizal1st/website-humanika",
   },
   {
-    id: "9f5cb67a-4896-4b7d-aef6-4fc93664efad",
-    featured: true,
-    title: "Keeper App",
-    description:
-      "Developed a mobile file storage app with Firebase and Room  enabling offline-first access and cloud synchronization for seamless file management.",
-    longDescription: `Keeper App is an Android mobile application built around an offline-first architecture, ensuring users can access and manage their files regardless of network connectivity with seamless cloud synchronization whenever a connection is available.
-
-**Offline-First Architecture**
-The application uses Room Database (an abstraction over SQLite) as its local data store. All file metadata names, paths, folder structure, and sync status is persisted locally, enabling instant access without any network dependency. A background sync service reconciles local and cloud states when connectivity is restored.
-
-**Cloud Storage & Authentication**
-Firebase powers the cloud layer: Firebase Authentication handles secure user sign-in (email/password and Google Sign-In), while Firebase Cloud Storage manages the actual file uploads and downloads. Real-time sync listeners ensure the UI reflects the latest cloud state automatically.
-
-**File Management Features**
-Users can upload any file type (documents, images, videos, audio), organize files into custom folder hierarchies, rename and delete entries, and search across their entire file library. A file preview system renders common formats (images, PDFs, text) inline without requiring a separate app.
-
-**Technical Implementation**
-Built natively in Kotlin following the MVVM architecture pattern with Android Jetpack components (LiveData, ViewModel, Navigation Component). Coroutines handle all asynchronous operations from database queries to network requests ensuring a smooth, non-blocking UI. The sync engine uses a last-write-wins conflict resolution strategy with optimistic UI updates for perceived responsiveness.`,
-    technologies: ["kotlin", "firebase", "room", "sqlite"],
-    category: "Mobile Application",
-    year: "2025",
-    order: 4,
-    imageUrl: "/images/projects/keeper-app.png",
-    githubUrl: "https://github.com/ahmadrizal1st/keeper-app",
-  },
-  {
-    id: "a006c649-33c9-4180-86d3-52deb8a0abac",
-    featured: true,
-    title: "Kilonin",
-    description:
-      "A mobile app design for selling household waste to nearby collectors. Finalist in the UX Design competition at ITCC 2026, Universitas Udayana.",
-    longDescription: `Kilonin is a mobile app design that connects people who have recyclable waste with the collectors and waste banks that buy it. I led a team of 3 designing it in Figma with Design Thinking, from wireframes to a high-fidelity prototype. The design was a finalist in the UX Design competition at the Information Technology Creative Competition (ITCC) 2026, held by Universitas Udayana.
-
-**The Problem**
-People who want to sell their waste often do not know the fair price or who will pick it up, and collectors spend time finding them. Kilonin puts prices, schedules, and payments in one app.
-
-**Key Screens**
-- **Search and Prices**: Browse collectors with their ratings, discounts, and price per kilogram for each type of waste.
-- **Pickup**: A map for the collector and a step-by-step status for the seller, from the schedule to the payment.
-- **Weighing**: The collector enters the weight of each item and the total is calculated before both sides finish the transaction.
-- **Wallet and Rewards**: A balance for bills and e-wallet transfers, plus daily rewards, vouchers, and weekly challenges.
-- **Collector Side**: Separate screens for activity, income, catalog, and achievements.
-
-**Design Style**
-Pixel-art icons and illustrations, a bright green base, and thick outlines give the app a playful, game-like look. The interface is in Indonesian.`,
-    technologies: ["figma", "ux design", "ui design"],
-    category: "UX Design",
-    year: "2026",
-    order: 5,
-    imageUrl: "/images/projects/kilonin-uxdesign.webp",
-    figmaUrl:
-      "https://www.figma.com/design/2SNrRTksyoX0c5YHzMxvGf/KILONIN?node-id=2-23",
-  },
-  {
     id: "a7bbeaa2-1c20-4649-a9a9-c58cfcd79f08",
+    slug: "cadira-rental",
     featured: false,
     title: "Cadira Rental",
     description:
@@ -220,7 +406,7 @@ Built with Java Swing and JavaFX components, the interface uses a tabbed navigat
     technologies: ["mysql", "mvc", "javafx", "swing"],
     category: "Desktop Application",
     year: "2025",
-    order: 6,
+    order: 11,
     imageUrl: "/images/projects/cardira-rental.png",
     githubUrl: "https://github.com/ahmadrizal1st/cadira-rental",
   },
@@ -228,6 +414,7 @@ Built with Java Swing and JavaFX components, the interface uses a tabbed navigat
   // Other projects
   {
     id: "883f52ac-65dd-4011-84ff-19e246e50cf2",
+    slug: "cengkrem",
     featured: false,
     title: "Cengkrem",
     description:
@@ -249,12 +436,13 @@ Developed with a custom WordPress child theme for design flexibility while maint
     technologies: ["wordpress", "cms", "php"],
     category: "Website Application",
     year: "2024",
-    order: 7,
+    order: 12,
     imageUrl: "/images/projects/cengkrem.jpeg",
     githubUrl: "https://cengkrem.id",
   },
   {
     id: "fbf28e24-dafd-4f84-94aa-ddac3c4d51ec",
+    slug: "wijaya-kusuma-craft",
     featured: false,
     title: "Wijaya Kusuma Craft",
     description:
@@ -275,12 +463,13 @@ Built with PHP following the MVC architectural pattern for clean separation of c
     technologies: ["mysql", "mvc", "php", "javascript"],
     category: "Website Application",
     year: "2025",
-    order: 8,
+    order: 13,
     imageUrl: "/images/projects/wijaya-kusuma-craft.jpeg",
     githubUrl: "https://github.com/ahmadrizal1st/wkc-finance-dashboard",
   },
   {
     id: "5347542c-9d93-4f95-9345-1576939ea12f",
+    slug: "trimurl",
     featured: false,
     title: "TrimUrl",
     description:
@@ -304,12 +493,13 @@ PostgreSQL persists all link metadata and analytics events. Redis caches active 
     technologies: ["react", "typescript", "vite", "go", "redis", "postgres"],
     category: "Website Application",
     year: "2025",
-    order: 9,
+    order: 14,
     imageUrl: "/images/projects/trimurl.png",
     githubUrl: "https://github.com/ahmadrizal1st/trimurl",
   },
   {
     id: "39c74677-1b91-4d39-881f-90f9b1b0640d",
+    slug: "aquafin",
     featured: false,
     title: "Aquafin",
     description:
@@ -331,12 +521,13 @@ Built on Laravel (PHP) following repository and service patterns for clean busin
     technologies: ["laravel", "mysql", "filament", "docker"],
     category: "Website Application",
     year: "2025",
-    order: 10,
+    order: 15,
     imageUrl: "/images/projects/aquafin.png",
     githubUrl: "https://github.com/ahmadrizal1st/aquafin",
   },
   {
     id: "6c96659d-2ea0-4a33-a96f-a014fd9b34d9",
+    slug: "tun8n",
     featured: false,
     title: "Tun8n",
     description:
@@ -360,12 +551,13 @@ Ideal for developers building and testing n8n automation workflows that integrat
     technologies: ["n8n", "docker", "ngrok"],
     category: "Website Application",
     year: "2025",
-    order: 11,
+    order: 16,
     imageUrl: "/images/projects/tun8n.png",
     githubUrl: "https://github.com/ahmadrizal1st/tun8n",
   },
   {
     id: "0e646b37-a7ab-4458-ba87-7049b4847cff",
+    slug: "url-shortener",
     featured: false,
     title: "URL Shortener",
     description:
@@ -389,12 +581,13 @@ Structured following idiomatic Go conventions clean package organization, interf
     technologies: ["golang", "postgres", "redis"],
     category: "API",
     year: "2025",
-    order: 12,
+    order: 17,
     imageUrl: "/images/projects/url-shortener.png",
     githubUrl: "https://github.com/ahmadrizal1st/url-shortener",
   },
   {
     id: "0e81adb3-c021-48ef-8d64-137acb8d0dba",
+    slug: "nitisaka-studio",
     featured: false,
     title: "Nitisaka Studio",
     description:
@@ -430,7 +623,7 @@ Astro v5 + React v19 + TypeScript on the frontend, Supabase (PostgreSQL + Auth) 
     ],
     category: "Website Application",
     year: "2026",
-    order: 13,
+    order: 18,
     imageUrl: "/images/projects/nitisaka.png",
     demoUrl: "https://nitisakastudio.com",
   },

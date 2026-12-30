@@ -21,8 +21,7 @@ export function ProjectDetailPage() {
   const { t } = useLang();
   const { projects } = useData();
   const navigate = useNavigate();
-  const { id } = useParams<{ id: string }>();
-  const projectId = id;
+  const { slug } = useParams<{ slug: string }>();
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
   >("idle");
@@ -33,7 +32,7 @@ export function ProjectDetailPage() {
     reset,
   } = useForm<ContactFormData>();
 
-  const project = projects.find((p) => p.id === projectId);
+  const project = projects.find((p) => p.slug === slug);
 
   const onSubmit = async (data: ContactFormData) => {
     const sent = await sendContactEmail({
@@ -120,6 +119,11 @@ export function ProjectDetailPage() {
                     className="text-muted-foreground"
                   />
                 </div>
+              )}
+              {project.imageUrl && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {t("Disclaimer: data shown in the project screenshots is dummy data.", "Disclaimer: data yang tampil di tangkapan layar proyek adalah data dummy.")}
+                </p>
               )}
             </div>
 
@@ -228,7 +232,11 @@ export function ProjectDetailPage() {
                     Status
                   </div>
                   <div className="font-medium">
-                    {project.featured ? t("Featured", "Unggulan") : t("Completed", "Selesai")}
+                    {project.inDevelopment
+                      ? t("In development", "Dalam pengembangan")
+                      : project.featured
+                        ? t("Featured", "Unggulan")
+                        : t("Completed", "Selesai")}
                   </div>
                 </div>
               </div>
@@ -404,12 +412,12 @@ export function ProjectDetailPage() {
           <h2 className="text-2xl font-normal mb-8">{t("More Projects", "Proyek Lainnya")}</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {projects
-              .filter((p) => p.id !== projectId)
+              .filter((p) => p.slug !== slug)
               .slice(0, 3)
               .map((relatedProject) => (
                 <div
                   key={relatedProject.id}
-                  onClick={() => navigate(`/project/${relatedProject.id}`)}
+                  onClick={() => navigate(`/project/${relatedProject.slug}`)}
                   className="cursor-pointer group"
                 >
                   <div className="border border-border p-5 hover:border-ring transition-all h-full rounded-lg">
