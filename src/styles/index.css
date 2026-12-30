@@ -127,3 +127,81 @@ html[data-intro="wait"] * {
     transform: translateY(16px);
   }
 }
+
+/* running astronaut shown while a PDF loads */
+.runner [class*="run-"] {
+  animation: 0.7s ease-in-out infinite;
+}
+.runner .run-leg {
+  animation-name: run-leg;
+}
+.runner .run-leg-lower {
+  animation-name: run-knee;
+}
+/* arms swing against the leg on the same side */
+.runner .run-arm {
+  animation-name: run-arm;
+}
+.runner .run-arm-lower {
+  transform: rotate(-85deg);
+}
+.runner .run-far {
+  animation-delay: -0.35s;
+}
+.runner .run-body {
+  animation-name: run-bob;
+  animation-duration: 0.35s;
+}
+.runner .run-ground {
+  animation-name: run-ground;
+  animation-timing-function: linear;
+}
+/* paused, not removed: he stays mid-stride */
+@media (prefers-reduced-motion: reduce) {
+  .runner [class*="run-"] {
+    animation-play-state: paused;
+  }
+}
+@keyframes run-leg {
+  0%,
+  100% {
+    transform: rotate(-50deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+@keyframes run-knee {
+  0%,
+  100% {
+    transform: rotate(25deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(45deg);
+  }
+  75% {
+    transform: rotate(105deg);
+  }
+}
+@keyframes run-arm {
+  0%,
+  100% {
+    transform: rotate(50deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+}
+@keyframes run-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes run-ground {
+  to {
+    stroke-dashoffset: 56;
+  }
+}
